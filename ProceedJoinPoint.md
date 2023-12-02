@@ -1,0 +1,30 @@
+## 简述
+
+切入点方法相关信息，包括继续继续执行原有方法逻辑等
+
+## proceed
+
+在这介绍下 在使用 ProceedJoinPoint 这个对象的 proceed() 或 proceed(args) 表示执行原来方法的逻辑，区别是：
+
+- proceed() 不传参，表示不改变当初的传入参数
+- proceed(args) 有参数，表示改写当时传入的参数，注意传入的参数个数，以及每个参数的类型要和切面方法保持一致
+- 不调用 proceed 就不会执行拦截切面方法内的代码
+
+## args
+
+就是切点方法的所有参数
+
+## target
+
+如果切点方法不是静态方法，target 就是所在对象，如果切点方法是静态方法，target 就是 null
+
+## getTargetMethod()
+
+返回切点方法相关信息
+
+## getTargetClass()
+
+返回切点方法所在类的 Class<?> 对象
+
+
+
