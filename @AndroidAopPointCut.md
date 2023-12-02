@@ -4,6 +4,9 @@
 
 ⚠️注意：自定义的注解如果是 Kotlin 代码请用 android-aop-ksp 那个库
 
+**另外请注意尽量不要把切面注解放到系统方法上，例如：Activity 的 onCreate() onResume() 等**
+**即便是加了在切面处理时不要有耗时操作，joinPoint.proceed() 要正常执行，否则会出现意想不到的问题，例如：ANR**
+
 ## 一、创建注解
 
 ### 举例
