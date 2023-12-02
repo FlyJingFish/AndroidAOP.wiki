@@ -6,6 +6,18 @@
 
 **这个方式不同于 @AndroidAopPointCut 的地方就是不用在代码内添加任何代码，包括注解**
 
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "目标类名（包含包名）",
+    methodName = "方法名数组",
+    type = 匹配类型
+)
+```
+
+type 有两种类型（不设置默认 EXTENDS）：
+- EXTENDS 表示匹配的是**继承于** targetClassName 所设置的类
+- SELF 表示匹配的是 targetClassName 所设置类的**自身**
+
 ## 一、创建切面处理类
 
 切面处理类需要实现 MatchClassMethod 接口，在 invoke 中处理切面逻辑
@@ -20,7 +32,130 @@ interface MatchClassMethod {
 
 #### 例一
 
+想要监测所有继承自 AppCompatActivity 类的所有 startActivity 跳转
 
+```java
+@AndroidAopMatchClassMethod(
+   targetClassName = "androidx.appcompat.app.AppCompatActivity",
+   methodName = {"startActivity"},
+   type = MatchType.EXTENDS
+)
+public class MatchActivityMethod implements MatchClassMethod {
+    @Nullable
+    @Override
+    public Object invoke(@NonNull ProceedJoinPoint joinPoint, @NonNull String methodName) {
+        // 在此写你的逻辑 
+        return joinPoint.proceed();
+    }
+}
+```
 
 #### 例二
+
+假如想 Hook 所有的 android.view.View.OnClickListener 的 onClick，说白了就是想全局监测所有的设置 OnClickListener 的点击事件，代码如下：
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "android.view.View.OnClickListener",
+    methodName = ["onClick"],
+    type = MatchType.EXTENDS //type 一定是 EXTENDS 因为你想 hook 所有继承了 OnClickListener 的类
+)
+class MatchOnClick : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchOnClick", "=====invoke=====$methodName")
+        return joinPoint.proceed()
+    }
+}
+```
+
+#### 例三
+
+目标类有多个重名方法，只想匹配某一个方法
+
+```java
+package com.flyjingfish.test_lib;
+
+public class TestMatch {
+    public void test(int value1){
+
+    }
+
+    public String test(int value1,String value2){
+        return value1+value2;
+    }
+}
+
+```
+例如有 TestMatch 这个类 有两个名为 test 的方法，你只想匹配 test(int value1,String value2) 这个方法，那么写法如下：
+
+```kotlin
+package com.flyjingfish.test_lib.mycut;
+
+@AndroidAopMatchClassMethod(
+        targetClassName = "com.flyjingfish.test_lib.TestMatch",
+        methodName = ["java.lang.String test(int,java.lang.String)"],
+        type = MatchType.SELF
+)
+class MatchTestMatchMethod : MatchClassMethod {
+  override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+    Log.e("MatchTestMatchMethod","======"+methodName+",getParameterTypes="+joinPoint.getTargetMethod().getParameterTypes().length);
+    // 在此写你的逻辑 
+    //不想执行原来方法逻辑，👇就不调用下边这句
+    return joinPoint.proceed()
+  }
+}
+
+```
+**⚠️注意如果你没写对应的方法或者没有重写父类的该方法则切面无效，另外对同一个类的同一个方法不要做多次匹配，否则只有一个会生效**
+
+### 匹配规则
+
+可以看到上述例子中设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
+
+#### 模糊匹配
+
+方法名不写参数类型就是模糊匹配，模糊匹配会将目标类中所有同名方法都加入切点
+
+#### 精准匹配
+
+方法名写上返回类型、参数类型，这样就可以精准到一个方法加入切点
+
+匹配的写法公式： **返回值类型 方法名(参数类型,参数类型)**
+
+
+- 返回值类型 可以不用写
+- 方法名 必须写
+- 参数类型 可以不用写，写的话用 **()** 包裹起来，多个参数类型用 **,** 隔开，没有参数就只写 **()**
+- 返回值类型 和 方法名 之间用空格隔开
+- 返回值类型 和 参数类型 都要用 Java 的类型表示，除了 8 种基本类型之外，其他引用类型都是 包名.类名
+- 返回值类型 和 参数类型 不写的话就是不验证
+
+下边给出 8 种基本类型 String、Unit、Any 的 Kotlin 对 Java 对应表
+
+| Java 类型             | Kotlin 类型 |
+|---------------------|:---------:|
+| int                 |    Int    | 
+| short               |   Short   |                
+| byte                |   Byte    |                
+| char                |   Char    |                
+| long                |   Long    |                
+| float               |   Float   |                
+| double              |  Double   |                
+| boolean             |  Boolean  |   
+| java.lang.Integer   |   Int?    | 
+| java.lang.Short     |  Short?   |                
+| java.lang.Byte      |   Byte?   |                
+| java.lang.Character |   Char?   |                
+| java.lang.Long      |   Long?   |                
+| java.lang.Float     |  Float?   |                
+| java.lang.Double    |  Double?  |                
+| java.lang.Boolean   | Boolean?  |   
+| java.lang.String    |  String   |   
+| void                |   Unit    |   
+| java.lang.Void      |   Unit?   |   
+| java.lang.Object    |    Any    |   
+
+
+
+ 
 
