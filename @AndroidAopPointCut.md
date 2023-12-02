@@ -2,7 +2,7 @@
 
 @AndroidAopPointCut 是在方法上通过注解的形式做切面的，本库内置的注解都是通过这个做的
 
-⚠️注意：自定义的注解（也就是被 @AndroidAopPointCut 注解的注解）如果是 Kotlin 代码请用 android-aop-ksp 那个库
+⚠️注意：自定义的注解（也就是被 @AndroidAopPointCut 注解的注解类）如果是 Kotlin 代码请用 android-aop-ksp 那个库
 
 **另外请注意尽量不要把切面注解放到系统方法上，例如：Activity 的 onCreate() onResume() 等**
 **即便是加了在切面处理时不要有耗时操作，joinPoint.proceed() 要正常执行，否则会出现意想不到的问题，例如：ANR**
