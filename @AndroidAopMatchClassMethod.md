@@ -28,6 +28,9 @@ interface MatchClassMethod {
 }
 ```
 
+- [ProceedJoinPoint介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
+- [invoke返回值介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%88%87%E7%82%B9%E6%96%B9%E6%B3%95%E8%BF%94%E5%9B%9E%E5%80%BC)
+
 ### 举例
 
 #### 例一
