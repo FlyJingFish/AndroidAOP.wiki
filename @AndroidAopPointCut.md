@@ -2,6 +2,8 @@
 
 @AndroidAopPointCut 是在方法上通过注解的形式做切面的，本库内置的注解都是通过这个做的
 
+⚠️注意：自定义的注解如果是 Kotlin 代码请用 android-aop-ksp 那个库
+
 ## 一、创建注解
 
 ### 举例
