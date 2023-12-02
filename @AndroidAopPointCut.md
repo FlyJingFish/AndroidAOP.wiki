@@ -1,1 +1,52 @@
-@AndroidAopPointCut
+## 简述
+
+@AndroidAopPointCut 是在方法上通过注解的形式做切面的，本库内置的注解都是通过这个做的
+
+## 一、创建注解
+
+### 举例
+
+创建一个名为 CustomIntercept 的注解 将 **@AndroidAopPointCut** 加到你的注解上
+
+```java
+@AndroidAopPointCut(CustomInterceptCut.class)
+@Target({ElementType.METHOD})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface CustomIntercept {
+    String[] value() default {};
+}
+```
+- **@AndroidAopPointCut** 的 **CustomInterceptCut.class** 为您处理切面的类（下文有介绍）
+
+- @Target 只作用在方法上，设置其他无作用
+  - 对于 Java 可以设置 ElementType.METHOD 这一个
+  - 对于 Kotlin 可以设置 AnnotationTarget.FUNCTION,AnnotationTarget.PROPERTY_GETTER,AnnotationTarget.PROPERTY_SETTER 这三个
+
+- @Retention 只可以用 RetentionPolicy.RUNTIME
+
+## 二、切面处理类
+
+切面处理类需要实现 BasePointCut 接口，在 invoke 中处理切面逻辑
+
+```kotlin
+interface BasePointCut<T : Annotation> {
+    fun invoke(joinPoint: ProceedJoinPoint, anno: T): Any?
+}
+```
+### 举例
+
+CustomInterceptCut 继承自 BasePointCut，可以看到 BasePointCut 上有一泛型，这个泛型就是上边的 @CustomIntercept 注解，两者是互相关联的
+```kotlin
+class CustomInterceptCut : BasePointCut<CustomIntercept> {
+    override fun invoke(
+        joinPoint: ProceedJoinPoint,
+        annotation: CustomIntercept
+    ): Any? {
+        // 在此写你的逻辑
+        return joinPoint.proceed()
+    }
+}
+```
+
+
+
