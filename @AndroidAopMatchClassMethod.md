@@ -15,7 +15,7 @@
 ```
 
 type 有两种类型（不设置默认 EXTENDS）：
-- EXTENDS 表示匹配的是**继承于** targetClassName 所设置的类
+- EXTENDS 表示匹配的是**继承于** targetClassName 所设置的类，不会匹配子类的子类
 - SELF 表示匹配的是 targetClassName 所设置类的**自身**
 
 ## 一、创建切面处理类
