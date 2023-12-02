@@ -71,6 +71,25 @@ class MatchOnClick : MatchClassMethod {
 }
 ```
 
+这块提示下，对于使用了 lambda 点击监听的；
+
+ProceedJoinPoint 的 target 不是 android.view.View.OnClickListener
+- 对于Java target 是 所在文件最外层的那个类的对象
+- 对于Kotlin target 是 null
+
+invoke 回调的 methodName 也不是 onClick 而是编译时自动生成的方法名，类似于这样 onCreate$lambda$14 里边包含了 lambda 关键字
+
+对于 onClick(view:View) 的 view
+- 如果是 Kotlin 的代码 ProceedJoinPoint.args[1]
+- 如果是 Java 的代码 ProceedJoinPoint.args[0]
+
+这块不在继续赘述了，自己用一下就知道了；
+
+**总结下：其实对于所有的 lambda 的 ProceedJoinPoint.args**
+
+- 如果是 Kotlin 第一个参数是切点所在文件最外层的那个类的对象，后边的参数就是 hook 方法的所有参数
+- 如果是 Java 从第一个参数开始就是 hook 方法的所有参数
+
 #### 例三
 
 目标类有多个重名方法，只想匹配某一个方法
