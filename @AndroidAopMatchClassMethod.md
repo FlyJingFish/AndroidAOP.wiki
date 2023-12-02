@@ -53,6 +53,8 @@ public class MatchActivityMethod implements MatchClassMethod {
 }
 ```
 
+**⚠️注意：对于匹配子类方法的，如果子类没有重写匹配的方法，是无效的，另外对同一个类的同一个方法不要做多次匹配，否则只有一个会生效**
+
 #### 例二
 
 假如想 Hook 所有的 android.view.View.OnClickListener 的 onClick，说白了就是想全局监测所有的设置 OnClickListener 的点击事件，代码如下：
@@ -128,7 +130,7 @@ class MatchTestMatchMethod : MatchClassMethod {
 }
 
 ```
-**⚠️注意：如果你没写对应的方法或者没有重写父类的该方法则切面无效，另外对同一个类的同一个方法不要做多次匹配，否则只有一个会生效**
+
 
 ### 匹配规则
 
