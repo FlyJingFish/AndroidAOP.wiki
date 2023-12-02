@@ -8,8 +8,8 @@
 
 ```kotlin
 @AndroidAopMatchClassMethod(
-    targetClassName = "目标类名（包含包名）",
-    methodName = "方法名数组",
+    targetClassName = 目标类名（包含包名）,
+    methodName = 方法名数组,
     type = 匹配类型
 )
 ```
