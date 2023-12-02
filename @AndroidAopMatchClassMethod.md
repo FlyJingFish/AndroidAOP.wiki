@@ -89,7 +89,7 @@ invoke 回调的 methodName 也不是 onClick 而是编译时自动生成的方�
 
 **总结下：其实对于所有的 lambda 的 ProceedJoinPoint.args**
 
-- 如果是 Kotlin 第一个参数是切点所在文件最外层的那个类的对象，后边的参数就是 hook 方法的所有参数
+- 如果是 Kotlin 第一个参数是设置lambda表达式的那个类的对象，后边的参数就是 hook 方法的所有参数
 - 如果是 Java 从第一个参数开始就是 hook 方法的所有参数
 
 #### 例三
