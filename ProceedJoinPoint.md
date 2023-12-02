@@ -18,6 +18,8 @@
 
 如果切点方法不是静态方法，target 就是所在对象，如果切点方法是静态方法，target 就是 null
 
+PS：ProceedJoinPoint.target 如果为null的话是因为注入的方法是静态的，一般是 Java 的静态方法和 Kotlin 的顶层函数会出现这种情况
+
 ## getTargetMethod()
 
 返回切点方法相关信息
