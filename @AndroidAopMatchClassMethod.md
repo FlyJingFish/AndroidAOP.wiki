@@ -2,7 +2,7 @@
 
 @AndroidAopMatchClassMethod 是做匹配某类及其对应方法的切面的
 
-⚠️注意：自定义的匹配类方法切面如果是 Kotlin 代码请用 android-aop-ksp 那个库
+⚠️注意：自定义的匹配类方法切面（也就是被 @AndroidAopMatchClassMethod 注解的代码）如果是 Kotlin 代码请用 android-aop-ksp 那个库
 
 **这个方式不同于 @AndroidAopPointCut 的地方就是不用在代码内添加任何代码，包括注解**
 
