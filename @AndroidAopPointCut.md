@@ -24,7 +24,7 @@ public @interface CustomIntercept {
 
 - @Retention 只可以用 RetentionPolicy.RUNTIME
 
-## 二、切面处理类
+## 二、创建切面处理类
 
 切面处理类需要实现 BasePointCut 接口，在 invoke 中处理切面逻辑
 
