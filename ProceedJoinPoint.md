@@ -29,6 +29,9 @@ PS：ProceedJoinPoint.target 如果为null的话是因为注入的方法是静�
 
 返回切点方法相关信息
 
+[这块有关于 lambda 表达式的 getTargetMethod 是咋回事介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E4%BA%8C)
+
+
 ## getTargetClass()
 
 返回切点方法所在类的 Class<?> 对象
