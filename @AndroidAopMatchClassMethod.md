@@ -66,6 +66,7 @@ public class MatchActivityMethod implements MatchClassMethod {
     type = MatchType.EXTENDS //type 一定是 EXTENDS 因为你想 hook 所有继承了 OnClickListener 的类
 )
 class MatchOnClick : MatchClassMethod {
+//  @SingleClick(5000) 这块延伸下，在这再次加入本库内置防多点注解，你就相当于给所有位置加上了 @SingleClick
     override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
         Log.e("MatchOnClick", "=====invoke=====$methodName")
         return joinPoint.proceed()
