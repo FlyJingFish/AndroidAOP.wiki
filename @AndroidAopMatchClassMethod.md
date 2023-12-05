@@ -156,7 +156,7 @@ class MatchTestMatchMethod : MatchClassMethod {
 
 下边给出 8 种基本类型 String、Unit、Any 的 Kotlin 对 Java 对应表
 
-（目前想到的 Kotlin 和 Java 类型表示不同的就下边，有发现不全的可以跟我反馈）
+（目前想到的 Kotlin 和 Java 类型表示不同的就下边这些，有发现不全的可以跟我反馈）
 
 | Java 类型             | Kotlin 类型 |
 |---------------------|:---------:|
