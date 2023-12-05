@@ -49,7 +49,7 @@ CustomInterceptCut 继承自 BasePointCut，可以看到 BasePointCut 上有一�
 class CustomInterceptCut : BasePointCut<CustomIntercept> {
     override fun invoke(
         joinPoint: ProceedJoinPoint,
-        annotation: CustomIntercept//这个就是你加在方法上的注解
+        annotation: CustomIntercept//annotation就是你加到方法上的注解
     ): Any? {
         // 在此写你的逻辑
         return joinPoint.proceed()
