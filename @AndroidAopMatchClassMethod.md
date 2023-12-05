@@ -154,7 +154,7 @@ class MatchTestMatchMethod : MatchClassMethod {
 - 返回值类型 和 参数类型 不写的话就是不验证（都不写就是模糊匹配）
 - **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
 
-下边给出类型表示不同的 Kotlin 对 Java 对应表，如果是 Kotlin 代码请对号入座
+下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
 
 （有发现不全的可以跟我反馈）
 
