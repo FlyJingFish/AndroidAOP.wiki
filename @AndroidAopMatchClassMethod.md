@@ -158,28 +158,28 @@ class MatchTestMatchMethod : MatchClassMethod {
 
 （目前想到的 Kotlin 和 Java 类型表示不同的就下边这些，有发现不全的可以跟我反馈）
 
-| Java 类型             | Kotlin 类型 |
-|---------------------|:---------:|
-| int                 |    Int    | 
-| short               |   Short   |                
-| byte                |   Byte    |                
-| char                |   Char    |                
-| long                |   Long    |                
-| float               |   Float   |                
-| double              |  Double   |                
-| boolean             |  Boolean  |   
-| java.lang.Integer   |   Int?    | 
-| java.lang.Short     |  Short?   |                
-| java.lang.Byte      |   Byte?   |                
-| java.lang.Character |   Char?   |                
-| java.lang.Long      |   Long?   |                
-| java.lang.Float     |  Float?   |                
-| java.lang.Double    |  Double?  |                
-| java.lang.Boolean   | Boolean?  |   
-| java.lang.String    |  String   |   
-| void                |   Unit    |   
-| java.lang.Void      |   Unit?   |   
-| java.lang.Object    |    Any    |   
+| Kotlin 类型 |       Java 类型       |
+|-----------|:-------------------:|
+| Int       |         int         |
+| Short     |        short        |               
+| Byte      |        byte         |               
+| Char      |        char         |               
+| Long      |        long         |               
+| Float     |        float        |               
+| Double    |       double        |               
+| Boolean   |       boolean       |  
+| Int?      |  java.lang.Integer  |
+| Short?    |   java.lang.Short   |               
+| Byte?     |   java.lang.Byte    |               
+| Char?     | java.lang.Character |               
+| Long?     |   java.lang.Long    |               
+| Float?    |   java.lang.Float   |               
+| Double?   |  java.lang.Double   |               
+| Boolean?  |  java.lang.Boolean  |  
+| String    |  java.lang.String   |  
+| Unit      |        void         |  
+| Unit?     |   java.lang.Void    |  
+| Any       |  java.lang.Object   |   
 
 其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
 
