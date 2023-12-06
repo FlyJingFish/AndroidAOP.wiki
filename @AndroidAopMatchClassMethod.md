@@ -25,7 +25,7 @@ type 有两种类型（不设置默认 EXTENDS）：
 
 子类 -> 父类1 -> 父类2 -> 爷爷类
 
-如果你设置的 targetClassName 是 **爷爷类** , excludeClasses 不设置的话就会把 **父类1** **父类2** 中相应的方法也加入切面代码，设置 excludeClasses 后中间类就不会加入切面代码
+如果你设置的 targetClassName 是 **爷爷类** , excludeClasses 不设置的话就会把 **父类1** **父类2** 中相应的方法也加入切面代码，设置 excludeClasses 后中间类就不会加入切面代码，下文例四有使用示例
 
 ## 一、创建切面处理类
 
@@ -140,6 +140,59 @@ class MatchTestMatchMethod : MatchClassMethod {
 }
 
 ```
+#### 例四
+
+继承关系层次较多时不想每层都加入切面
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "android.view.View.OnClickListener",
+    methodName = ["onClick"],
+    type = MatchType.EXTENDS //type 一定是 EXTENDS 因为你想 hook 所有继承了 OnClickListener 的类
+)
+class MatchOnClick : MatchClassMethod {
+//    @SingleClick(5000) //联合 @SingleClick ，给所有点击增加防多点，6不6
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchOnClick", "=====invoke=====$methodName")
+        return joinPoint.proceed()
+    }
+}
+```
+
+```java
+public abstract class MyOnClickListener implements View.OnClickListener {
+    @Override
+    public void onClick(View v) {
+        ...
+        //这块有必要的逻辑代码
+    }
+}
+
+```
+
+```kotlin
+binding.btnSingleClick.setOnClickListener(object :MyOnClickListener(){
+    override fun onClick(v: View?) {
+        super.onClick(v)//尤其是这句调用父类 onClick 想要保留执行父类方法的逻辑
+        onSingleClick()
+    }
+})
+```
+
+这么写，会导致上边的 MyOnClickListener onClick 也加入切面，如此一来相当于一个点击有回调了两次切面处理类的 invoke ，这可能不是我们想要的，所以可以这么改
+
+@AndroidAopMatchClassMethod(
+    targetClassName = "android.view.View.OnClickListener",
+    methodName = ["onClick"],
+    type = MatchType.EXTENDS,
+    excludeClasses = ["com.flyjingfish.androidaop.test.MyOnClickListener"]//加上这个可以排除掉一些类
+)
+class MatchOnClick : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchOnClick", "=====invoke=====$methodName")
+        return joinPoint.proceed()
+    }
+}
 
 
 ## 匹配规则
