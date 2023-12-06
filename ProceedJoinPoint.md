@@ -16,6 +16,9 @@
 
 [这块有关于 lambda 表达式的 args 是咋回事介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E4%BA%8C)
 
+## getOriginalArgs()
+
+和 args 一样的东西，只是引用地址不同，数组里边的对象引用地址相同，在同一个方法存在多个注解或匹配切面时，调用 proceed(args) 会改变 args 引用地址，或者改变args里边的引用地址，通过 getOriginalArgs() 可以拿到最初进切点方法时参数
 
 ## target
 
