@@ -19,7 +19,7 @@ type 有两种类型（不设置默认 EXTENDS）：
 - EXTENDS 表示匹配的是**继承于** targetClassName 所设置的类
 - SELF 表示匹配的是 targetClassName 所设置类的**自身**
 
-#### **excludeClasses** 是排除掉继承关系中的中间类数组
+#### **excludeClasses** 是排除掉继承关系中的中间类，可以设置多个
 
 ##### 举例说明：
 
