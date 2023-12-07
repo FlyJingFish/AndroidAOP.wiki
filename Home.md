@@ -2,7 +2,7 @@
 
 [@AndroidAopMatchClassMethod是匹配切面用法](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)
 
-[@AndroidAopPointCut是注解切面注解](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopPointCut)
+[@AndroidAopPointCut是通过注解切面](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopPointCut)
 
 [ProceedJoinPoint切点相关信息](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
 
