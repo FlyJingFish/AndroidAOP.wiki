@@ -10,7 +10,7 @@
 @AndroidAopMatchClassMethod(
     targetClassName = 目标类名（包含包名）,
     methodName = 方法名数组,
-    type = 匹配类型，非必须
+    type = 匹配类型，非必须，默认 EXTENDS
     excludeClasses = 排除继承关系中的中间类数组（type 不是 SELF 才有效），非必须
 )
 ```
