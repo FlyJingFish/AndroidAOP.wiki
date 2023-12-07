@@ -11,21 +11,18 @@
     targetClassName = 目标类名（包含包名）,
     methodName = 方法名数组,
     type = 匹配类型，非必须
-    excludeClasses = 排除继承关系中的中间类数组（type 是 EXTENDS 才有效），非必须
+    excludeClasses = 排除继承关系中的中间类数组（type 不是 SELF 才有效），非必须
 )
 ```
 
 type 有两种类型（不设置默认 EXTENDS）：
 - EXTENDS 表示匹配的是**继承于** targetClassName 所设置的类
 - SELF 表示匹配的是 targetClassName 所设置类的**自身**
+- DIRECT_EXTENDS 表示匹配的是 **<em><strong>直接继承于</strong></em>** targetClassName 所设置的类
+- LEAF_EXTENDS 表示匹配的是 **<em><strong>末端继承（就是没有子类了）</strong></em>** targetClassName 所设置的类
 
-#### **excludeClasses** 是排除掉继承关系中的中间类，可以设置多个
+#### **excludeClasses** 是排除掉继承关系中的一些类，可以设置多个，且 type 不是 SELF 才有效
 
-##### 举例说明：
-
-子类 -> 父类1 -> 父类2 -> 爷爷类
-
-如果你设置的 targetClassName 是 **爷爷类** , excludeClasses 不设置的话就会把 **父类1** **父类2** 中相应的方法也加入切面代码，设置 excludeClasses 后中间类就不会加入切面代码，下文例四有使用示例
 
 ## 一、创建切面处理类
 
