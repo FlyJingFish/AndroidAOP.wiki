@@ -176,7 +176,7 @@ binding.btnSingleClick.setOnClickListener(object :MyOnClickListener(){
 })
 ```
 
-这么写，会导致上边的 MyOnClickListener onClick 也加入切面，如此一来相当于一个点击有回调了两次切面处理类的 invoke ，这可能不是我们想要的，所以可以这么改
+这么写，会导致上边的 MyOnClickListener onClick 也加入切面，如此一来相当于一个点击有回调了两次切面处理类的 invoke ，这可能不是我们想要的，所以可以这么改，或者设置type为LEAF_EXTENDS或DIRECT_EXTENDS
 ```kotlin
 @AndroidAopMatchClassMethod(
     targetClassName = "android.view.View.OnClickListener",
