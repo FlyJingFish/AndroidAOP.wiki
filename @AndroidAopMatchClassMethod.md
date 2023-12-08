@@ -176,7 +176,7 @@ binding.btnSingleClick.setOnClickListener(object :MyOnClickListener(){
 })
 ```
 
-这么写，会导致上边的 MyOnClickListener onClick 也加入切面，如此一来相当于一个点击有回调了两次切面处理类的 invoke ，这可能不是我们想要的，所以可以这么改，或者设置type为LEAF_EXTENDS或DIRECT_EXTENDS
+这么写，会导致上边的 MyOnClickListener onClick 也加入切面，如此一来相当于一个点击有回调了两次切面处理类的 invoke ，这可能不是我们想要的，所以可以这么改
 ```kotlin
 @AndroidAopMatchClassMethod(
     targetClassName = "android.view.View.OnClickListener",
@@ -191,7 +191,7 @@ class MatchOnClick : MatchClassMethod {
     }
 }
 ```
-
+或者设置type为LEAF_EXTENDS直接过滤掉中间类（这让我想起一句广告：没有中间商赚差价）
 ## 匹配规则
 
 可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
