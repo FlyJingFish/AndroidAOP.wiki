@@ -194,6 +194,36 @@ class MatchOnClick : MatchClassMethod {
 }
 ```
 或者设置type为LEAF_EXTENDS直接过滤掉中间类（这让我想起一句广告：没有中间商赚差价）
+
+#### 例五
+切入点是伴生对象怎么办？
+
+假如有这样一个代码
+```kotlin
+package com.flyjingfish.androidaop
+
+class ThirdActivity : BaseActivity() {
+    companion object{
+        fun start(){
+            ...
+        }
+    }
+}
+```
+伴生对象修饰符 companion 首字母大写，如下即可
+
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.androidaop.ThirdActivity.Companion",
+    methodName = ["start"],
+    type = MatchType.SELF
+)
+class MatchCompanionStart : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchCompanionStart", "======$methodName")
+        return joinPoint.proceed()
+    }
+}
+
 ## 匹配规则
 
 可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
