@@ -26,7 +26,7 @@ type 有四种类型（不设置默认 EXTENDS）：
 #### **excludeClasses** 是排除掉继承关系中的一些类，可以设置多个，且 type 不是 SELF 才有效
 
 
-## 一、创建切面处理类
+## 创建切面处理类
 
 切面处理类需要实现 MatchClassMethod 接口，在 invoke 中处理切面逻辑
 
