@@ -193,7 +193,7 @@ class MatchOnClick : MatchClassMethod {
     }
 }
 ```
-或者设置type为LEAF_EXTENDS直接过滤掉中间类（这让我想起一句广告：没有中间商赚差价）
+或者设置 type 为 LEAF_EXTENDS 直接过滤掉中间类（这让我想起一句广告：没有中间商赚差价）
 
 #### 例五
 切入点是伴生对象怎么办？
