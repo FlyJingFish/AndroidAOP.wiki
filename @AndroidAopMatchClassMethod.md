@@ -211,7 +211,7 @@ class ThirdActivity : BaseActivity() {
 }
 ```
 伴生对象修饰符 companion 首字母大写，如下即可
-
+```kotlin
 @AndroidAopMatchClassMethod(
     targetClassName = "com.flyjingfish.androidaop.ThirdActivity.Companion",
     methodName = ["start"],
@@ -223,7 +223,7 @@ class MatchCompanionStart : MatchClassMethod {
         return joinPoint.proceed()
     }
 }
-
+```
 ## 匹配规则
 
 可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
