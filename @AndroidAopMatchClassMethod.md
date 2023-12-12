@@ -269,7 +269,7 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 | Double?   |  java.lang.Double   |               
 | Boolean?  |  java.lang.Boolean  |  
 | String    |  java.lang.String   |  
-| Unit      |        void         |  
+| Unit（或不写）      |        void         |  
 | Unit?     |   java.lang.Void    |  
 | Any       |  java.lang.Object   |   
 
