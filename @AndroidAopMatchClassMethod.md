@@ -229,7 +229,7 @@ class MatchCompanionStart : MatchClassMethod {
 
 #### 例六
 
-如果切点方法是suspend修饰的函数怎么办？
+如果切点方法是 ```suspend``` 修饰的函数怎么办？
 
 - 你可以直接使用 [模糊匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E6%A8%A1%E7%B3%8A%E5%8C%B9%E9%85%8D)
 
@@ -285,6 +285,7 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 - 返回值类型 和 方法名 之间用空格隔开
 - 返回值类型 和 参数类型 不写的话就是不验证
 - **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
+- 如果函数是 ```suspend``` 修饰的，那 返回值类型 无论是什么类型都写 ```suspend```
 
 下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
 
