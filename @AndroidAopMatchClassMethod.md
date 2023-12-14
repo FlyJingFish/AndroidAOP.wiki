@@ -226,6 +226,44 @@ class MatchCompanionStart : MatchClassMethod {
     }
 }
 ```
+
+#### 例六
+
+如果切点方法是suspend修饰的函数怎么办？
+
+- 你可以直接使用 [模糊匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E6%A8%A1%E7%B3%8A%E5%8C%B9%E9%85%8D)
+
+- 如果想要使用 [精准匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D),则写法如下，具体规则往下看
+
+
+```kotlin
+package com.flyjingfish.androidaop
+
+class MainActivity: BaseActivity2() {
+    suspend fun getData(num:Int) :Int{
+        return withContext(Dispatchers.IO) {
+            getDelayResult()
+        }
+    }
+}
+```
+
+精准匹配写法如下，匹配的函数返回值类型无论是哪种，都写 ```suspend``` ,具体说明看下文的[精准匹配部分](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D)
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.androidaop.MainActivity",
+    methodName = ["suspend getData(int)"],
+    type = MatchType.SELF
+)
+class MatchSuspend : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchSuspend", "======$methodName")
+        return joinPoint.proceed()
+    }
+}
+```
+
 ## 匹配规则
 
 可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
