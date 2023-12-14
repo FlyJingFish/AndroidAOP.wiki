@@ -233,7 +233,7 @@ class MatchCompanionStart : MatchClassMethod {
 
 - 你可以直接使用 [模糊匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E6%A8%A1%E7%B3%8A%E5%8C%B9%E9%85%8D)
 
-- 如果想要使用 [精准匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D),则写法如下，具体规则往下看
+- 如果想要使用 [精准匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D),则写法如下，具体规则 [看精准匹配部分](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D)
 
 
 ```kotlin
