@@ -27,7 +27,7 @@ type 有四种类型（不设置默认 EXTENDS）：
 
 另外注意 ```EXTENDS``` 这种匹配类型范围比较大，所有继承的中间类也可能会加入切面代码
 
-⚠️⚠️⚠️ 不是所有类都可以Hook进去，```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。例如：如果这个类在 **android.jar** 里边是不行的
+⚠️⚠️⚠️ 不是所有类都可以Hook进去，```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。例如：如果这个类（如：Toast）在 **android.jar** 里边是不行的
 
 #### **excludeClasses** 是排除掉继承关系中的一些类，可以设置多个，且 type 不是 SELF 才有效
 
