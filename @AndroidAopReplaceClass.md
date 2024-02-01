@@ -12,6 +12,7 @@
 - @AndroidAopReplaceMethod 注解的方法必须是公共且静态的，但方法名随便定义
 - @AndroidAopReplaceMethod 填写的被替换的方法如果是类的静态的，那么你定义的替换方法的参数类型和顺序保持一致
 - @AndroidAopReplaceMethod 填写的被替换的方法如果是类的成员方法的，那么你定义的替换方法的参数第一个需要是被替换的class类型，然后剩余的参数类型和顺序和被替换方法保持一致
+- @AndroidAopReplaceMethod 注解的方法返回类型和被替换方法保持一致
 
 - 具体写法要求看下边的使用方法
 
