@@ -14,7 +14,7 @@
 - @AndroidAopReplaceMethod 注解的方法必须是公共且静态的，但方法名随便定义
 - @AndroidAopReplaceMethod 填写的被替换的方法如果是类的静态的，那么你定义的替换方法的参数类型和顺序保持一致
 - @AndroidAopReplaceMethod 填写的被替换的方法如果是类的成员方法的，那么你定义的替换方法的参数第一个需要是被替换的类的类型，然后剩余的参数类型和顺序和被替换方法保持一致，下文的Toast.show例子就是这个意思
-- @AndroidAopReplaceMethod 注解的方法返回类型和被替换方法保持一致
+- @AndroidAopReplaceMethod 注解的方法返回类型和被替换方法保持一致，无论被替换方法是否是静态的都是一样的
 - 另外凡是被 @AndroidAopReplaceClass 注解的类里边的代码不会被自己和其他使用此注解的类的方法替换
 - 具体写法要求看下边的使用方法
 
