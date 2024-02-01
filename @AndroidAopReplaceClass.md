@@ -42,6 +42,9 @@ public class ReplaceToast {
     }
 }
 ```
+
+该例就是说凡是代码中写```Toast.makeText```和```Toast.show```的地方都被替换成```ReplaceToast.makeText```和```ReplaceToast.show```
+
 - Kotlin写法
 ```kotlin
 @AndroidAopReplaceClass("android.util.Log")
@@ -55,6 +58,7 @@ class ReplaceLog {
     }
 }
 ```
+该例就是说凡是代码中写```Log.e```的地方都被替换成```ReplaceLog.e```
 
 ## 三 、@AndroidAopReplaceMethod 匹配规则
 
