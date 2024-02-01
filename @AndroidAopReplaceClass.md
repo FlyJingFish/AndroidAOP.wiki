@@ -1,7 +1,9 @@
-@AndroidAopReplaceClass 和 @AndroidAopReplaceMethod 必须配合使用
+
 ## 简述
 
-@AndroidAopReplaceClass 是做替换代码中的方法调用的
+@AndroidAopReplaceClass 是做替换代码中的方法调用的，需要与@AndroidAopReplaceMethod配合使用
+
+另外能不用此功能做到手动替换的就尽量不用，因为使用后可能会造成编译打包速度变慢，影响你开发速度，或者在开发中将使用@AndroidAopReplaceClass的位置注释掉可以起到关闭的作用
 
 ## 一、说明
 
