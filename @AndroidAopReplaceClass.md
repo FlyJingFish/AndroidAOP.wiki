@@ -56,7 +56,7 @@ class ReplaceLog {
 可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
 
 
-### 与 @AndroidAopMatchClassMethod 不同的是这个必须是精准匹配，写法如下：
+### 与 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod) 不同的是这个必须是精准匹配，写法如下：
 
 
 匹配的写法公式： **返回值类型 方法名(参数类型,参数类型...)**
