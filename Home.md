@@ -4,6 +4,8 @@
 
 [@AndroidAopPointCut是通过注解切面](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopPointCut)
 
+[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
+
 [ProceedJoinPoint切点相关信息](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
 
 [切点方法返回值](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%88%87%E7%82%B9%E6%96%B9%E6%B3%95%E8%BF%94%E5%9B%9E%E5%80%BC)
