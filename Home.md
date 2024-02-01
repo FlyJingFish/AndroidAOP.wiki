@@ -1,8 +1,8 @@
 欢迎使用 AndroidAOP wiki文档，点击右侧导航栏看你想看的内容👉👉👉
 
-@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）
+**@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）**
 
-@AndroidAopReplaceClass 关注的是方法的执行（Method call）
+**@AndroidAopReplaceClass 关注的是方法的执行（Method call）**
 
 [@AndroidAopMatchClassMethod是匹配切面用法](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)
 
