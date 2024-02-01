@@ -5,7 +5,7 @@
 
 
 
-另外能不用此功能做到手动替换的就尽量不用，因为使用后可能会造成编译打包速度变慢，影响你开发速度，或者在开发中将使用@AndroidAopReplaceClass的位置注释掉可以起到关闭的作用
+另外能不用此功能做到手动替换的就尽量不用，因为这个切面方式是替换方法的调用（就是 Method Call），请注意区分此功能和 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod) 的区别
 
 ## 一、说明
 
