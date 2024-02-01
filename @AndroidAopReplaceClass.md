@@ -1,1 +1,91 @@
-111
+@AndroidAopReplaceClass 和 @AndroidAopReplaceMethod 必须配合使用
+
+## 一、说明
+
+- @AndroidAopReplaceClass 填写要替换调用的类
+- @AndroidAopReplaceMethod 填写要替换的方法，必须包含返回类型和参数类型，填写规则如下：
+
+
+
+## 二、使用方法
+
+- Java写法
+```java
+@AndroidAopReplaceClass(
+        "android.widget.Toast"
+)
+public class ReplaceToast {
+    @AndroidAopReplaceMethod(
+            "void show()"
+    )
+    public static void show(Toast toast) {
+        toast.show();
+    }
+    @AndroidAopReplaceMethod(
+            "android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)"
+    )
+    public static Toast makeText(Context context, CharSequence text, int duration) {
+        return Toast.makeText(context, "ReplaceToast-"+text, duration);
+    }
+}
+```
+- Kotlin写法
+```kotlin
+@AndroidAopReplaceClass("android.util.Log")
+class ReplaceLog {
+    companion object{
+        @AndroidAopReplaceMethod("int e(java.lang.String,java.lang.String)")
+        @JvmStatic
+        fun e( tag:String, msg:String) :Int{
+            return Log.e(tag, "ReplaceLog-$msg")
+        }
+    }
+}
+```
+
+## 三 、@AndroidAopReplaceMethod 匹配规则
+
+可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
+
+
+### 与 @AndroidAopMatchClassMethod 不同的是这个必须是精准匹配，写法如下：
+
+
+匹配的写法公式： **返回值类型 方法名(参数类型,参数类型...)**
+
+
+- 返回值类型 可以不用写
+- 方法名 必须写
+- 参数类型 可以不用写，写的话用 **()** 包裹起来，多个参数类型用 **,** 隔开，没有参数就只写 **()**
+- 返回值类型 和 方法名 之间用空格隔开
+- 返回值类型 和 参数类型 不写的话就是不验证
+- **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
+
+下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
+
+（有发现不全的可以跟我反馈）
+
+| Kotlin 类型 |       Java 类型       |
+|-----------|:-------------------:|
+| Int       |         int         |
+| Short     |        short        |               
+| Byte      |        byte         |               
+| Char      |        char         |               
+| Long      |        long         |               
+| Float     |        float        |               
+| Double    |       double        |               
+| Boolean   |       boolean       |  
+| Int?      |  java.lang.Integer  |
+| Short?    |   java.lang.Short   |               
+| Byte?     |   java.lang.Byte    |               
+| Char?     | java.lang.Character |               
+| Long?     |   java.lang.Long    |               
+| Float?    |   java.lang.Float   |               
+| Double?   |  java.lang.Double   |               
+| Boolean?  |  java.lang.Boolean  |  
+| String    |  java.lang.String   |  
+| Unit（或不写）      |        void         |  
+| Unit?     |   java.lang.Void    |  
+| Any       |  java.lang.Object   |   
+
+其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
