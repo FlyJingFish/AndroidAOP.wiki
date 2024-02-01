@@ -1,9 +1,13 @@
 @AndroidAopReplaceClass 和 @AndroidAopReplaceMethod 必须配合使用
+## 简述
+
+@AndroidAopReplaceClass 是做替换代码中的方法调用的
 
 ## 一、说明
 
-- @AndroidAopReplaceClass 填写要替换调用的类
-- @AndroidAopReplaceMethod 填写要替换的方法，必须包含返回类型和参数类型，填写规则如下：
+- @AndroidAopReplaceClass 注解的类就是替换类；参数填写的是被替换调用的类
+- @AndroidAopReplaceMethod 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下：
+- 另外 @AndroidAopReplaceMethod 注解的方法必须是静态的，具体写法要求看下边的使用方法
 
 
 
