@@ -6,7 +6,7 @@
 ## 一、说明
 
 - @AndroidAopReplaceClass 注解的类就是替换类；参数填写的是被替换调用的类
-- @AndroidAopReplaceMethod 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下：
+- @AndroidAopReplaceMethod 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下[填写规则](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass#%E4%B8%89-androidaopreplacemethod-%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99)
 - 另外 @AndroidAopReplaceMethod 注解的方法必须是静态的，具体写法要求看下边的使用方法
 
 
