@@ -1,10 +1,8 @@
 ## 简述
 
-@AndroidAopMatchClassMethod 是做匹配某类及其对应方法的切面的
-
 ⚠️注意：自定义的匹配类方法切面（也就是被 @AndroidAopMatchClassMethod 注解的代码）如果是 Kotlin 代码请用 android-aop-ksp 那个库
 
-
+@AndroidAopMatchClassMethod 是做匹配某类及其对应方法的切面的，这个切面方式属于 Method Execution 注意区分和[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)的区别
 
 **这个方式不同于 @AndroidAopPointCut 的地方就是不用在代码内添加任何代码，包括注解**
 
