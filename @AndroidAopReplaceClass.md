@@ -5,7 +5,7 @@
 
 
 
-另外能不用此功能做到手动替换的就尽量不用，因为这个切面方式是替换方法的调用（就是 Method Call），请注意区分此功能和 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod) 的区别
+另外能不用此功能做到手动替换的就尽量不用，因为这个切面方式是替换方法的调用（就是 Method Call），就是说写了多少个地方，就得替换多少地方；请注意区分此功能和 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod) 的区别
 
 ## 一、说明
 
