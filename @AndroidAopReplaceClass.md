@@ -9,6 +9,8 @@
 
 ## 一、说明
 
+⚠️⚠️⚠️ 注意：定义的替换类要放到你设置的扫描规则之内 [就是这里 include exclude 的规则](https://github.com/FlyJingFish/AndroidAOP?tab=readme-ov-file#%E5%9B%9B%E5%9C%A8-app-%E7%9A%84buildgradle%E6%B7%BB%E5%8A%A0-androidaopconfig-%E9%85%8D%E7%BD%AE%E9%A1%B9%E6%AD%A4%E6%AD%A5%E4%B8%BA%E5%8F%AF%E9%80%89%E9%85%8D%E7%BD%AE%E9%A1%B9)，范围以外是无法被扫描到的
+
 ### @AndroidAopReplaceClass
 
 - 注解的类就是替换类；参数填写的是被替换调用的类
