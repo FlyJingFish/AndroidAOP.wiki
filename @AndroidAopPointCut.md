@@ -1,7 +1,7 @@
 ## 简述
 ⚠️注意：自定义的注解（也就是被 @AndroidAopPointCut 注解的注解类）如果是 Kotlin 代码请用 android-aop-ksp 那个库
 
-@AndroidAopPointCut 是在方法上通过注解的形式做切面的，这个切面方式是方法的执行（Method Execution），本库内置的注解都是通过这个做的
+@AndroidAopPointCut 是在方法上通过注解的形式做切面的，这个切面方式关注的是方法的执行（Method Execution），本库内置的注解都是通过这个做的
 
 
 
