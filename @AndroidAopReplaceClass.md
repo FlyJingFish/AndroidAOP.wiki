@@ -9,14 +9,25 @@
 
 ## 一、说明
 
-- @AndroidAopReplaceClass 注解的类就是替换类；参数填写的是被替换调用的类
-- @AndroidAopReplaceMethod 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下[填写规则](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass#%E4%B8%89-androidaopreplacemethod-%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99)
-- @AndroidAopReplaceMethod 注解的方法必须是公共且静态的，但方法名随便定义
-- @AndroidAopReplaceMethod 填写的被替换的方法如果是类的静态的，那么你定义的替换方法的参数类型和顺序保持一致
-- @AndroidAopReplaceMethod 填写的被替换的方法如果是类的成员方法的，那么你定义的替换方法的参数第一个需要是被替换的类的类型，然后剩余的参数类型和顺序和被替换方法保持一致，下文的Toast.show例子就是这个意思
-- @AndroidAopReplaceMethod 注解的方法返回类型和被替换方法保持一致，无论被替换方法是否是静态的都是一样的
-- 另外凡是被 @AndroidAopReplaceClass 注解的类里边的代码不会被自己和其他使用此注解的类的方法替换
-- 具体写法要求看下边的使用方法
+### @AndroidAopReplaceClass
+
+- 注解的类就是替换类；参数填写的是被替换调用的类
+
+- 另外凡是被 @AndroidAopReplaceClass 注解的类里边的代码不会参与方法替换，也就是说被此注解注解的类的里边属于 “安全区”，也不会被其他替换 @AndroidAopReplaceClass 注解的类替换掉
+
+### @AndroidAopReplaceMethod
+
+- 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下[填写规则](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass#%E4%B8%89-androidaopreplacemethod-%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99)
+
+- 注解的方法必须是公共且静态的，但方法名随便定义
+
+- 填写的被替换的方法如果是类的静态的，那么你定义的替换方法的参数类型、顺序以及个数保持一致
+
+- 填写的被替换的方法如果是类的成员方法的，那么你定义的替换方法的参数第一个需要是被替换的类的类型，然后剩余的参数类型、顺序以及个数和被替换方法保持一致，下文的Toast.show例子就是这个意思
+
+- 注解的方法返回类型和被替换方法保持一致，无论被替换方法是否是静态的都是一样的
+
+具体写法要求看下边的使用方法
 
 
 
