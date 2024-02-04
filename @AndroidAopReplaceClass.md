@@ -99,6 +99,20 @@ class ReplaceLog {
 ```
 该例意思就是凡是代码中写```Log.e```的地方都被替换成```ReplaceLog.e```
 
+**如果被替换函数是 suspend 修饰的，那么你只能用Kotlin代码来写，并且替换函数也要被 suspend 修饰**
+```kotlin
+@AndroidAopReplaceClass("com.flyjingfish.androidaop.MainActivity")
+object ReplaceGetData {
+    @AndroidAopReplaceMethod("suspend getData(int)")
+    @JvmStatic
+    //  因为被替换方法是静态的，所以参数类型及顺序和被替换方法一一对应
+    suspend fun getData(mainActivity: MainActivity, num: Int): Int {
+        Log.e("ReplaceGetData","getData")
+        return mainActivity.getData(num + 1)
+    }
+}
+```
+
 ## 三 、@AndroidAopReplaceMethod 匹配规则
 
 可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
