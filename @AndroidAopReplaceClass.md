@@ -19,7 +19,7 @@
 
 - 注解的类就是替换类；参数填写的是被替换调用的类
 
-- 另外凡是被 @AndroidAopReplaceClass 注解的类里边的代码不会参与方法替换，也就是说被此注解注解的类的里边属于 “安全区”，也不会被其他 @AndroidAopReplaceClass 注解的类替换掉
+- 注解的类替换方法内存在对应的被替换方法时不会参与方法替换
 
 ### @AndroidAopReplaceMethod
 
