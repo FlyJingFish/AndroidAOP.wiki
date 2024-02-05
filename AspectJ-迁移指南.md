@@ -51,8 +51,7 @@ public final class SingleClick$$AspectJ {
   @Around("(method() || constructor()) && @annotation(vSingleClick)")
   public final Object cutExecute(final ProceedingJoinPoint joinPoint,
       final SingleClick vSingleClick) {
-    com.flyjingfish.light_aop_annotation.BasePointCut baseLightAop = LightAopBeanUtils.INSTANCE.getBasePointCut(joinPoint,"com.flyjingfish.light_aop_core.cut.SingleClickCut");
-    Object result = baseLightAop.invoke(joinPoint,vSingleClick);
+    // 切面处理逻辑
     return result;
   }
 }
