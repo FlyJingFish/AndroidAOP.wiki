@@ -235,6 +235,7 @@ class MatchCompanionStart : MatchClassMethod {
 切入点是 Kotlin 代码的成员变量，想要监听赋值、取值的操作
 
 ```kotlin
+package com.flyjingfish.androidaop.test
 class TestBean {
     var name:String = "test"
 }
