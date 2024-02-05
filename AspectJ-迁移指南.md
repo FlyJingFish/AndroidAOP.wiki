@@ -66,7 +66,7 @@ public final class SingleClick$$AspectJ {
 ```kotlin
 class SingleClickCut : ClickCut<SingleClick>() {//这块范型填写你原有的注解即可
     override fun invoke(joinPoint: ProceedJoinPoint, anno: SingleClick): Any? {
-        //在此把代码逻辑复制过来，稍加改动即可
+        //在此把逻辑代码复制过来，稍加改动即可
         return null
     }
 
