@@ -25,7 +25,7 @@
 
 ## args
 
-就是切点方法的被调用时传入的所有参数
+就是切点方法被调用时的传入的所有参数
 
 [这块有关于 lambda 表达式的 args 是咋回事介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E4%BA%8C)
 
