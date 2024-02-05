@@ -232,6 +232,42 @@ class MatchCompanionStart : MatchClassMethod {
 
 #### 例六
 
+切入点是 Kotlin 代码的成员变量，想要监听赋值、取值的操作
+
+```kotlin
+class TestBean {
+    var name:String = "test"
+}
+```
+
+在代码中我们会有这样的操作
+
+```kotlin
+testBean.name = "1111" //赋值操作
+val name = testBean.name //取值操作
+```
+
+您可以这么写
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.androidaop.test.TestBean",
+    methodName = ["setName","getName"],
+    type = MatchType.SELF
+)
+class MatchTestBean : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchTestBean", "======$methodName");
+        ToastUtils.makeText(ToastUtils.app,"MatchTestBean======$methodName")
+        return joinPoint.proceed()
+    }
+}
+```
+
+
+
+#### 例七
+
 如果切点方法是 ```suspend``` 修饰的函数怎么办？
 
 - 你可以直接使用 [模糊匹配](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E6%A8%A1%E7%B3%8A%E5%8C%B9%E9%85%8D)
