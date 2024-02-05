@@ -35,7 +35,7 @@
 )
 ```
 
-- 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下[填写规则](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass#%E4%B8%89-androidaopreplacemethod-%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99)
+- 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写匹配规则如下[匹配规则](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass#%E4%B8%89-androidaopreplacemethod-%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99)
 
 - 注解的方法必须是公共且静态的，但方法名随便定义
 
