@@ -90,4 +90,64 @@ public @interface SingleClick {
 }
 ```
 
+## 2、匹配某个类方法的切面
+
+### AspectJ 代码
+
+例如你原来针对 ```MainActivity``` 的 ```threadTest``` 设定了切面代码，如下所示：
+
+```kotlin
+
+package com.flyjingfish.test
+
+class MainActivity: BaseActivity() {
+    fun threadTest(){
+        Log.e("threadTest","------")
+    }
+}
+
+```
+
+AspectJ 的匹配切面代码如下：
+
+```java
+
+@Aspect
+public class CheckAspectJ {
+    private static final String TAG = "CheckAspectJ";
+
+    @Pointcut("execution(* com.flyjingfish.test.MainActivity.threadTest())")
+    public void pointcutThreadTest() {
+    }
+
+    @Around("pointcutThreadTest()")
+    public void calculateFunctionTime(ProceedingJoinPoint joinPoint) throws Throwable {
+        Log.i(TAG,"pointcut1 ---------calculateFunctionTime---------@Around");
+        long beginTime = System.currentTimeMillis();
+        joinPoint.proceed();
+        long endTime = System.currentTimeMillis();
+        Log.i(TAG,"pointcut1 -----------calculateFunctionTime-------运行时间:" + (endTime - beginTime));
+    }
+}
+
+```
+
+AndroidAOP 代码
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.test.MainActivity",
+    methodName = ["threadTest"]
+)
+class MatchActivityMethod : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchActivityMethod", "=====invoke=====$methodName")
+        long beginTime = System.currentTimeMillis();
+        joinPoint.proceed();
+        long endTime = System.currentTimeMillis();
+        return null
+    }
+}
+```
+
 
