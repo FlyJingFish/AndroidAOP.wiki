@@ -134,6 +134,8 @@ public class CheckAspectJ {
 
 ### AndroidAOP 代码
 
+[点此看@AndroidAopMatchClassMethod详细使用方法](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)
+
 ```kotlin
 @AndroidAopMatchClassMethod(
     targetClassName = "com.flyjingfish.test.MainActivity",
