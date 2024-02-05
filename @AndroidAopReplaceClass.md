@@ -17,11 +17,23 @@
 
 ### @AndroidAopReplaceClass
 
+```kotlin
+@AndroidAopReplaceClass(
+        "类的全称（包括包名）"
+)
+```
+
 - 注解的类就是替换类；参数填写的是被替换调用的类
 
 - 注解的类替换方法内存在对应的被替换方法时不会参与方法替换
 
 ### @AndroidAopReplaceMethod
+
+```kotlin
+@AndroidAopReplaceMethod(
+        "方法名（包括返回值类型和参数类型）"
+)
+```
 
 - 注解的方法就是替换的方法；参数填写的是被替换的方法，必须包含返回类型和参数类型，填写规则如下[填写规则](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass#%E4%B8%89-androidaopreplacemethod-%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99)
 
