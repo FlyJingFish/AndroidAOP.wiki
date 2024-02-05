@@ -73,10 +73,10 @@ class SingleClickCut : ClickCut<SingleClick>() {//这块范型填写你原有的
 }
 ```
 
-然后在你原有注解之上添加 @AndroidAopPointCut(SingleClickCut.class) 注解
+然后在你原有注解之上添加 @AndroidAopPointCut(SingleClickCut.class) 注解，但是注解 ```@Retention``` 只能设置 ```RUNTIME```，```@Target``` 只能设置 ```METHOD```
 
 ```java
-//只需添加这样一个注解即可，参数就是上边创建的切面处理类 ```SingleClickCut.class```
+//只需添加这样一个注解即可，参数就是上边创建的切面处理类 SingleClickCut.class
 @AndroidAopPointCut(SingleClickCut.class)
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
