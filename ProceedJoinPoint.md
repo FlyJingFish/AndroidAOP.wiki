@@ -37,7 +37,7 @@
 
 如果切点方法不是静态方法，target 就是切点方法所在对象，如果切点方法是静态方法，target 就是 null
 
-PS：ProceedJoinPoint.target 如果为null的话是因为注入的方法是静态的，一般是 Java 的静态方法和 Kotlin 的顶层函数或lamaba表达式会出现这种情况
+PS：ProceedJoinPoint.target 如果为null的话是因为注入的方法是静态的，一般是 Java 的静态方法和 Kotlin 的被@JvmStatic修饰的函数、顶层函数、lamaba表达式会出现这种情况
 
 [这块有关于 lambda 表达式的 target 是咋回事介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E4%BA%8C)
 
