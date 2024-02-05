@@ -92,6 +92,8 @@ public @interface SingleClick {
 
 ## 2、匹配某个类方法的切面
 
+AndroidAOP目前只做针对某个类的方法做匹配，不做只对某个方法而不管是哪个类的匹配。因为作者觉得这样做几乎没什么意义
+
 ### AspectJ 代码
 
 例如你原来针对 ```MainActivity``` 的 ```threadTest``` 设定了切面代码，如下所示：
