@@ -141,7 +141,8 @@ public class CheckAspectJ {
 ```kotlin
 @AndroidAopMatchClassMethod(
     targetClassName = "com.flyjingfish.test.MainActivity",
-    methodName = ["threadTest"]
+    methodName = ["threadTest"],
+    type = MatchType.SELF
 )
 class MatchActivityMethod : MatchClassMethod {
     override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
