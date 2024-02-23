@@ -1,5 +1,7 @@
 欢迎使用 AndroidAOP wiki文档，点击右侧导航栏看你想看的内容👉👉👉
 
+### 本库提供的切面方式分别有三种方式，其区别如下：
+
 - **@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）**
 
 - **@AndroidAopReplaceClass 关注的是方法的调用（Method call）**
@@ -10,6 +12,7 @@
 
 - **_@AndroidAopReplaceClass 的优点在于“相当于”可以监测到某些系统方法（android.jar里的代码）的调用，前两者不具备这个特点，所以如果不是基于此种需求，建议使用 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)_**
 
+选择合适的方式可以写出优美的代码
 
 [@AndroidAopMatchClassMethod是匹配切面用法](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)
 
