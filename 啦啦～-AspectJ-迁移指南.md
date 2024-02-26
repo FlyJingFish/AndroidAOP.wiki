@@ -211,7 +211,7 @@ public class CheckAspectJ {
 object ReplaceLog {
     @AndroidAopReplaceMethod("void test()")
     @JvmStatic
-    fun test( tag:String, msg:String){
+    fun test(test:Test){
         
     }
 }
