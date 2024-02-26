@@ -186,15 +186,15 @@ public class CheckAspectJ {
     private static final String TAG = "CheckAspectJ";
 
     @Pointcut("call(* com.flyjingfish.test.Test.test())")
-    public void pointcutThreadTest() {
+    public void pointcutTest() {
     }
 
-    @Before("pointcutThreadTest()")
+    @Before("pointcutTest()")
     public void calculateFunctionTime(JoinPoint joinPoint) throws Throwable {
         
     }
 
-    @After("pointcutThreadTest()")
+    @After("pointcutTest()")
     public void calculateFunctionTime2(JoinPoint joinPoint) throws Throwable {
         
     }
