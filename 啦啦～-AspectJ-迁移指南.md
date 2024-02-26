@@ -92,6 +92,8 @@ public @interface SingleClick {
 
 ## 2、匹配某个类方法的执行过程的切面
 
+@AndroidAopMatchClassMethod 针对的就是类似 AspectJ 中的 execution 的匹配类型，关注的是方法的执行
+
 AndroidAOP目前只做针对某个类的方法做匹配，不做只对某个方法而不管是哪个类的匹配。因为作者觉得这样做几乎没什么意义，这么做很多时候会导致很多不想加入切面的类也会加进来，不利于大家管理控制自己代码（有点失控～）
 
 ### AspectJ 代码
