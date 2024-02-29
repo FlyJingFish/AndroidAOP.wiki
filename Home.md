@@ -1,7 +1,12 @@
 欢迎使用 AndroidAOP wiki文档，点击右侧导航栏看你想看的内容👉👉👉
 
-### 本库提供的切面方式分别有三种方式，其区别如下：
+## 本库提供的切面方式分别有三种方式
 
+- @AndroidAopPointCut 是注解切面，设置的注解加到任意一个方法上即可，当所加方法被调用时即可进入切面处理类
+- @AndroidAopMatchClassMethod 是匹配切面，匹配到某个类的某些方法，当所在类的方法被调用时即可进入切面处理类
+- @AndroidAopReplaceClass 是替换切面，会把所设置的类的方法所有的调用处替换掉
+
+### 其区别如下：
 - **@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）**
 
 - **@AndroidAopReplaceClass 关注的是方法的调用（Method call）**
