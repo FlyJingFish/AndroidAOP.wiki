@@ -4,7 +4,7 @@
 
 - @AndroidAopPointCut 是注解切面，设置的注解加到任意一个方法上即可，当所加方法被调用时即可进入切面处理类
 - @AndroidAopMatchClassMethod 是匹配切面，匹配到某个类的某些方法，当所在类的方法被调用时即可进入切面处理类
-- @AndroidAopReplaceClass 是替换切面，会把所设置的类的方法所有的调用处替换掉
+- @AndroidAopReplaceClass 是替换切面，会把设置的类的方法的所有调用处替换成替换切面类的方法
 
 ### 其区别如下：
 - **@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）**
