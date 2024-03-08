@@ -303,6 +303,25 @@ class MatchSuspend : MatchClassMethod {
     }
 }
 ```
+#### 例八
+
+想要匹配一个类的所有方法
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.androidaop.SecondActivity",
+    methodName = ["*"],
+    type = MatchType.SELF
+)
+class MatchAllMethod : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchMainAllMethod", "AllMethod======" + methodName);
+        return joinPoint.proceed()
+    }
+}
+```
+方法名部分只写一个，并且填 * 即可匹配所有方法
+
 
 ## 匹配规则
 
