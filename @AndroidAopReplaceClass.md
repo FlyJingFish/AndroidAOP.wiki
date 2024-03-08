@@ -99,7 +99,7 @@ object ReplaceLog {
 
 该例意思就是凡是代码中写```Log.e```的地方都被替换成```ReplaceLog.e```
 
-#### 如果被替换函数是 suspend 修饰的，那么你只能用Kotlin代码来写，并且替换函数也要被 suspend 修饰
+#### 如果被替换函数是 ```suspend``` 修饰的，那么你只能用Kotlin代码来写，并且替换函数也要被 ```suspend``` 修饰
 ```kotlin
 @AndroidAopReplaceClass("com.flyjingfish.androidaop.MainActivity")
 object ReplaceGetData {
