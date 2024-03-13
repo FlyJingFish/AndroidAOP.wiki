@@ -8,14 +8,33 @@
 
 ## 使用示例
 
-如下例所示，就是要把 ```BaseActivity``` 的继承类替换成 ```ReplaceBaseActivity```
+如下例所示，就是要把 ```AppCompatImageView``` 的继承类替换成 ```ReplaceImageView```
 
-```kotlin
-@AndroidAopModifyExtendsClass("com.flyjingfish.test_lib.BaseActivity")
-abstract class ReplaceBaseActivity :AppCompatActivity() {
-    override fun onResume() {
-        super.onResume()
-        Log.e("ReplaceBaseActivity","ReplaceBaseActivity-onResume")
+应用场景：非侵入式地实现监控大图加载的功能
+
+```java
+@AndroidAopModifyExtendsClass("androidx.appcompat.widget.AppCompatImageView")
+public class ReplaceImageView extends ImageView {
+    public ReplaceImageView(@NonNull Context context) {
+        super(context);
+    }
+    public ReplaceImageView(@NonNull Context context, @Nullable AttributeSet attrs) {
+        super(context, attrs);
+    }
+
+    public ReplaceImageView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+    }
+
+    @Override
+    public void setImageDrawable(@Nullable Drawable drawable) {
+        super.setImageDrawable(drawable);
+        //做一些监测或者再次修改
     }
 }
 ```
+
+## 使用启示
+
+1、在类的继承关系中修改继承类可以在中间重写一些方法，如此一来可以在中间处理一下原有逻辑，也是对下游类一些方法调用的监测
+
