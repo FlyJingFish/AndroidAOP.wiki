@@ -19,13 +19,25 @@
 
 ```kotlin
 @AndroidAopReplaceClass(
-        "类的全称（包括包名）"
+    value = "类的全称（包括包名）"
+    type = 匹配类型，非必须，默认 SELF
+    excludeClasses = 排除继承关系中的一些类的数组（type 不是 SELF 才有效），非必须
 )
 ```
 
 - 注解的类就是替换类；参数填写的是被替换调用的类
 
 - 注解的类替换方法内存在对应的被替换方法时不会参与方法替换
+
+- type 有四种类型（不设置默认 EXTENDS）：
+   - SELF 表示匹配的是 targetClassName 所设置类的**自身**
+   - EXTENDS 表示匹配的是**所有继承于** targetClassName 所设置的类
+   - DIRECT_EXTENDS 表示匹配的是 **<em><strong>直接继承于</strong></em>** targetClassName 所设置的类
+   - LEAF_EXTENDS 表示匹配的是 **<em><strong>末端继承（就是没有子类了）</strong></em>** targetClassName 所设置的类
+
+简单来说，```LEAF_EXTENDS```和```DIRECT_EXTENDS```是两个极端，前者关注的是继承关系中最后一个节点，后者关注的是继承关系中第一个节点。
+
+另外注意 当 type 不是 ```SELF``` 时会拖慢打包速度，请酌情使用，能不用尽量不用
 
 ### @AndroidAopReplaceMethod
 
