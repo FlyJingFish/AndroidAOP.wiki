@@ -1,5 +1,5 @@
 
-## 简述（这个功能属于高阶功能，使用时需要特别注意否则会报错）
+## 简述（这个功能属于高阶功能，使用时需要特别注意否则会无效）
 
 @AndroidAopReplaceClass 是做替换代码中的方法调用的，需要与@AndroidAopReplaceMethod配合使用，被替换方法调用时会进入@AndroidAopReplaceMethod注解的方法
 
