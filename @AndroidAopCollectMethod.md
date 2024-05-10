@@ -47,3 +47,16 @@ public class InitCollect2 {
     }
 }
 ```
+
+使用这个收集类
+```java
+
+public class MyApp extends Application {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        InitCollect.init(this);
+    }
+}
+```
+
