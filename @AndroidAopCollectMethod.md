@@ -1,5 +1,9 @@
 
-#### 五、**@AndroidAopCollectMethod** 是收集直接的继承类[详细使用方式](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopCollectMethod)
+## 简述
+
+**@AndroidAopCollectMethod** 是收集直接的继承类，它直接修饰方法，并且修饰的方法有且只有一个参数，此功能就是收集应用内所有继承这个参数的类
+
+## 使用方式
 
 使用起来极其简单，示例代码已经说明了
 
