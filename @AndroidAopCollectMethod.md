@@ -70,5 +70,7 @@ public class MyApp extends Application {
 
 - 多个module需要使用Application的，例如上述的例子
 
-- 对于想要有兴趣自己实现router 的，这个切面可以帮你找到你想要的
+- 对于有兴趣想要自己实现 Router 的，这个切面可以帮你找到你想要的
+
+- 更多应用场景待你探索
 
