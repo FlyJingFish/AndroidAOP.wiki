@@ -11,10 +11,10 @@
      */
     collectType = CollectType.DIRECT_EXTENDS,
     /**
-     * 当 [regex] 设置了正则表达式之后，注解方法的参数可以是 Object 或 Any ，不设置则必须指定类型
+     * 设置了正则表达式之后，注解方法的参数可以是 Object 或 Any ，不设置则必须指定类型
      * 设置正则表达式之后会按照您设置的正则表达式，去查找符合要求的类名
      */
-    val regex = ""
+    regex = ""
 )
 ```
 
@@ -34,7 +34,12 @@
 - ```DIRECT_EXTENDS``` 表示匹配的是 **<em><strong>直接继承于</strong></em>** targetClassName 所设置的类
 - ```LEAF_EXTENDS``` 表示匹配的是 **<em><strong>末端继承（就是没有子类了）</strong></em>** targetClassName 所设置的类
 
+### regex
 
+设置正则表达式之后会按照您设置的正则表达式，去查找符合要求的类名
+
+- 设置了正则表达式之后，注解方法的参数可以是 Object 或 Any 
+- 不设置则必须指定类型
 
 ## 使用方式
 
