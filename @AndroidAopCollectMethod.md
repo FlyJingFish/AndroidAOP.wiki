@@ -2,6 +2,23 @@
 ## 简述
 
 **@AndroidAopCollectMethod** 
+
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    /**
+     * 收集的类型
+     */
+    collectType = CollectType.DIRECT_EXTENDS,
+    /**
+     * 当 [regex] 设置了正则表达式之后，注解方法的参数可以是 Object 或 Any ，不设置则必须指定类型
+     * 设置正则表达式之后会按照您设置的正则表达式，去查找符合要求的类名
+     */
+    val regex = ""
+)
+```
+
+
 - 它收集**直接的**继承类（只扫描直接的继承，目前不考虑匹配其他继承类型）
 - 它直接修饰方法，并且修饰的方法有且只有一个参数，此功能就是收集应用内所有继承这个参数的类
 - 所修饰方法必须是静态方法，不设返回值类型
