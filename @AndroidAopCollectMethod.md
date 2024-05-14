@@ -35,6 +35,8 @@
 - ```DIRECT_EXTENDS``` 表示匹配的是 **<em><strong>直接继承于</strong></em>** targetClassName 所设置的类
 - ```LEAF_EXTENDS``` 表示匹配的是 **<em><strong>末端继承（就是没有子类了）</strong></em>** targetClassName 所设置的类
 
+**💡💡💡如果设置参数为Object或Any时，则此项设置将会被忽略**
+
 ### regex 填写 `正则表达式`
 
 设置正则表达式之后会按照您设置的正则表达式，去查找符合要求的类名
