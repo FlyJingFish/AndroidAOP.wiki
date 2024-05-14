@@ -77,7 +77,7 @@ object InitCollect {
         Log.e("InitCollect", "----collectRouterClassRegexObject----$sub")
     }
 
-    //直接调这个方法 collects 集合就是有数据的
+     //直接调这个方法（方法名不限）上边的函数会悉数被回调
     fun init(application: Application){
         for (collect in collects) {
             collect.onCreate(application)
@@ -113,7 +113,7 @@ public class InitCollect2 {
         Log.e("InitCollect2","----collectRouterClassRegexClazz----"+sub);
     }
     
-    //直接调这个方法 collects 集合就是有数据的
+    //直接调这个方法（方法名不限）上边的函数会悉数被回调
     public static void init(Application application){
         Log.e("InitCollect2","----init----");
         for (SubApplication2 collect : collects) {
