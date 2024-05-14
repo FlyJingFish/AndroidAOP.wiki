@@ -63,6 +63,19 @@ object InitCollect {
     fun collect2(sub:Class<out SubApplication>){
       collectClazz.add(sub)
     }
+
+    @AndroidAopCollectMethod(regex = ".*?\\$\\\$Router")
+    @JvmStatic
+    fun collectRouterClassRegex(sub:Class<out Any>){
+        Log.e("InitCollect", "----collectRouterClassRegexClazz----$sub")
+    }
+
+    @AndroidAopCollectMethod(regex = ".*?\\$\\\$Router")
+    @JvmStatic
+    fun collectRouterClassRegex(sub:Any){
+        Log.e("InitCollect", "----collectRouterClassRegexObject----$sub")
+    }
+
     //直接调这个方法 collects 集合就是有数据的
     fun init(application: Application){
         for (collect in collects) {
@@ -87,6 +100,16 @@ public class InitCollect2 {
     @AndroidAopCollectMethod
     public static void collect3(Class<? extends SubApplication2> sub){
         collectClazz.add(sub);
+    }
+
+    @AndroidAopCollectMethod(regex = ".*?\\$\\$Router")
+    public static void collectRouterClassRegex(Object sub){
+        Log.e("InitCollect2","----collectRouterClassRegexObject----"+sub);
+    }
+
+    @AndroidAopCollectMethod(regex = ".*?\\$\\$Router")
+    public static void collectRouterClassRegex(Class<?> sub){
+        Log.e("InitCollect2","----collectRouterClassRegexClazz----"+sub);
     }
     
     //直接调这个方法 collects 集合就是有数据的
