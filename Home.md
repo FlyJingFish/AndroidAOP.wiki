@@ -6,7 +6,7 @@
 - **@AndroidAopMatchClassMethod** 是匹配切面，匹配到某个类的某些方法，当所在类的方法被调用时即可进入切面处理类
 - **@AndroidAopReplaceClass** 是替换切面，会把设置的类的方法的所有调用处替换成替换切面类的方法
 - **@AndroidAopModifyExtendsClass** 是修改继承类，会将目标类的继承类换成所注解的类
-- **@AndroidAopCollectMethod** 是收集直接的继承类
+- **@AndroidAopCollectMethod** 是收集继承类
 
 ### 其区别如下：
 - **@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）**
@@ -29,7 +29,7 @@
 
 [@AndroidAopModifyExtendsClass是修改继承类](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopModifyExtendsClass)
 
-[@AndroidAopCollectMethod是收集直接的继承类](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopCollectMethod)
+[@AndroidAopCollectMethod是收集继承类](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopCollectMethod)
 
 [ProceedJoinPoint切点相关信息](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
 
