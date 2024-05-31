@@ -155,7 +155,6 @@ public class TestInstance {
             regex = "^com.flyjingfish.lightrouter.TestInstance$"
     )
     public static void collectInstance(Object any){
-        Log.e("TestInstance","TestInstance="+any);
         instance = (TestInstance) any;
     }
 
