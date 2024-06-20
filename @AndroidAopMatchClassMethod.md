@@ -376,6 +376,8 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
 
 
+> [!TIP]\
+> Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时全部按 `String[]` 来表示
 
  
 
