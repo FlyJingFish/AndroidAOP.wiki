@@ -377,7 +377,7 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 
 
 > [!TIP]\
-> Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时全部按 `String[]` 来表示
+> Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时全部按 `String[]` 来表示（此处以 String 为例，其他类型也一样）
 
  
 
