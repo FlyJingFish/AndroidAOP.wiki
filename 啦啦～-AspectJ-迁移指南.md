@@ -182,7 +182,7 @@ public final class TestAspectJ {
 object ReplaceLog {
     @AndroidAopReplaceMethod("int e(java.lang.String tag, java.lang.String msg)")
     @JvmStatic
-    fun logE(String tag, String msg){
+    fun logE(String tag, String msg): Int{
         
     }
 }
