@@ -189,13 +189,8 @@ public class CheckAspectJ {
     public void pointcutTest() {
     }
 
-    @Before("pointcutTest()")
-    public void calculateFunctionTime(JoinPoint joinPoint) throws Throwable {
-        
-    }
-
-    @After("pointcutTest()")
-    public void calculateFunctionTime2(JoinPoint joinPoint) throws Throwable {
+    @Around("pointcutTest()")
+    public void calculateFunctionTime2(JoinPoint joinPoint) {
         
     }
 }
