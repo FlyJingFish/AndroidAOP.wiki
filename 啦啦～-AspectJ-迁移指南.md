@@ -36,19 +36,12 @@ public final class SingleClick$$AspectJ {
   public final void methodInsideAnnotatedType() {
   }
 
-  @Pointcut("execution(!synthetic *.new(..)) && withinAnnotatedClass()")
-  public final void constructorInsideAnnotatedType() {
-  }
-
   @Pointcut("execution(@com.flyjingfish.light_aop_core.annotations.SingleClick * *(..)) || methodInsideAnnotatedType()")
   public final void method() {
   }
 
-  @Pointcut("execution(@com.flyjingfish.light_aop_core.annotations.SingleClick *.new(..)) || constructorInsideAnnotatedType()")
-  public final void constructor() {
-  }
 
-  @Around("(method() || constructor()) && @annotation(vSingleClick)")
+  @Around("method() && @annotation(vSingleClick)")
   public final Object cutExecute(final ProceedingJoinPoint joinPoint,
       final SingleClick vSingleClick) {
     // 切面处理逻辑
