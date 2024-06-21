@@ -155,36 +155,20 @@ class MatchActivityMethod : MatchClassMethod {
 
 ### AspectJ 代码
 
-例如你原来针对 ```Test``` 的 ```test``` 设定了切面代码，如下所示：
-
-```kotlin
-
-package com.flyjingfish.test
-
-class Test() {
-    fun test(){
-        Log.e("threadTest","------")
-    }
-}
-
-```
-
-AspectJ 的匹配切面代码如下：
+用过 AspectJ 的应该知道某些系统方法只能通过 call 来匹配，例如你原来针对 `android.util.Log` 的 `e` 设定了切面代码，AspectJ 的匹配切面代码如下：
 
 ```java
-
 @Aspect
-public class CheckAspectJ {
-    private static final String TAG = "CheckAspectJ";
+public final class TestAspectJ {
+  @Pointcut("call(* android.util.Log.e(..))")
+  public void pointcutThreadTest() {
+  }
 
-    @Pointcut("call(* com.flyjingfish.test.Test.test())")
-    public void pointcutTest() {
-    }
-
-    @Around("pointcutTest()")
-    public void calculateFunctionTime2(JoinPoint joinPoint) {
-        
-    }
+  @Around("pointcutThreadTest()")
+  public final Object cutExecute(final JoinPoint joinPoint) throws Throwable {
+    Log.e("TestAspectJ","====cutExecute");
+    return null;
+  }
 }
 
 ```
@@ -194,11 +178,11 @@ public class CheckAspectJ {
 [点此看@AndroidAopReplaceClass详细使用方法](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
 
 ```kotlin
-@AndroidAopReplaceClass("com.flyjingfish.test.Test")
+@AndroidAopReplaceClass("android.util.Log")
 object ReplaceLog {
-    @AndroidAopReplaceMethod("void test()")
+    @AndroidAopReplaceMethod("int e(java.lang.String tag, java.lang.String msg)")
     @JvmStatic
-    fun test(test:Test){
+    fun logE(String tag, String msg){
         
     }
 }
