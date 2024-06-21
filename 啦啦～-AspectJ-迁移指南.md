@@ -40,7 +40,6 @@ public final class SingleClick$$AspectJ {
   public final void method() {
   }
 
-
   @Around("method() && @annotation(vSingleClick)")
   public final Object cutExecute(final ProceedingJoinPoint joinPoint,
       final SingleClick vSingleClick) {
