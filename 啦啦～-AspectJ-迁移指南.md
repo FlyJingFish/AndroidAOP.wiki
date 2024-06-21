@@ -183,7 +183,9 @@ object ReplaceLog {
     @AndroidAopReplaceMethod("int e(java.lang.String tag, java.lang.String msg)")
     @JvmStatic
     fun logE(String tag, String msg): Int{
-        
+        return Log.e(tag,msg) 
     }
 }
 ```
+> [!TIP]\
+> 不同于 AspectJ 的是，AndroidAOP 不会保留执行原来方法的方式，但你可以自己调原来的方法，并且不会造成，[详细使用方法点此前往](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
