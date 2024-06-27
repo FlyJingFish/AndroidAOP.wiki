@@ -82,7 +82,7 @@ public @interface SingleClick {
 }
 ```
 <details>
-<summary><strong>Kotlin</strong></summary>
+<summary><strong>Kotlin写法</strong></summary>
 
 ```kotlin
 @AndroidAopPointCut(SingleClickCut::class)
