@@ -81,6 +81,27 @@ public @interface SingleClick {
     long value() default DEFAULT_INTERVAL_MILLIS;
 }
 ```
+<details>
+<summary><strong>Kotlin:</strong></summary>
+
+```kotlin
+@AndroidAopPointCut(SingleClickCut::class)
+@Retention(AnnotationRetention.RUNTIME)
+@Target(
+    AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY_GETTER, AnnotationTarget.PROPERTY_SETTER
+)
+annotation class SingleClick(
+    /**
+     * 快速点击的间隔（ms），默认是1000ms
+     */
+    val value: Long = DEFAULT_INTERVAL_MILLIS
+) {
+    companion object {
+        const val DEFAULT_INTERVAL_MILLIS: Long = 1000
+    }
+}
+```
+</details>
 
 ## 2、匹配某个类方法的执行过程的切面
 
