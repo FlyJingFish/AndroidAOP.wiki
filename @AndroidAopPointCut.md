@@ -63,12 +63,12 @@ interface BasePointCut<T : Annotation> {
 ```kotlin
 interface BasePointCutSuspend<T : Annotation>:BasePointCut<T> {
     suspend fun invokeSuspend(joinPoint: ProceedJoinPointSuspend, anno: T)
-    fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any?
+    fun invoke(joinPoint: ProceedJoinPoint, anno :T): Any?
 }
 ```
 
 > [!TIP]\
-> 如果切点函数不是 suspend 的则不会回调 invokeSuspend 方法
+> 如果切点函数不是 suspend 的则不会回调 `invokeSuspend` 方法，还是回调 `invoke` 方法
 
 
 - [ProceedJoinPoint介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
