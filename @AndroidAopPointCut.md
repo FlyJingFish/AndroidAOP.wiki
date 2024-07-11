@@ -58,7 +58,7 @@ interface BasePointCut<T : Annotation> {
 }
 ```
 
-或 
+或者你的切点方法是 suspend 修饰的可以用下边这个
 
 ```kotlin
 interface BasePointCutSuspend<T : Annotation>:BasePointCut<T> {
