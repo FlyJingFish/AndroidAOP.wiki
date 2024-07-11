@@ -47,6 +47,30 @@ PS：ProceedJoinPoint.target 如果为null的话是因为注入的方法是静�
 
 [这块有关于 lambda 表达式的 getTargetMethod 是咋回事介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E4%BA%8C)
 
+> [!TIP]\
+> 对于 suspend 函数的返回值类型，你只能通过以下方式获得
+
+```kotlin
+
+class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
+    override suspend fun invokeSuspend(joinPoint: ProceedJoinPointSuspend, anno: MyAnno3) {
+        withContext(Dispatchers.Main) {
+            joinPoint.proceed(object :OnSuspendReturnListener{
+                override fun onReturn(proceedReturn: ProceedReturn): Any? {
+                    // 在此获得返回值类型
+                    Log.e("MyAnnoCut3", "====onReturn=====${proceedReturn.returnType}")
+                    return (proceedReturn.proceed() as Int)+100
+                }
+
+            })
+        }
+
+    }
+}
+
+```
+
+
 
 ## getTargetClass()
 
