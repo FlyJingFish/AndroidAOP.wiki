@@ -39,7 +39,7 @@ interface MatchClassMethod {
     fun invoke(joinPoint: ProceedJoinPoint, methodName:String): Any?
 }
 ```
-或者你的切点方法是 suspend 修饰的可以用下边这个
+或者你的切点方法是 suspend 修饰的可以用下边这个 [⚠️⚠️⚠️注意事项](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0)
 
 ```kotlin
 interface MatchClassMethodSuspend : MatchClassMethod {
