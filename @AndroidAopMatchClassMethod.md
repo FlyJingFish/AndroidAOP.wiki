@@ -39,17 +39,10 @@ interface MatchClassMethod {
     fun invoke(joinPoint: ProceedJoinPoint, methodName:String): Any?
 }
 ```
-或者你的切点方法是 suspend 修饰的可以用下边这个 [⚠️⚠️⚠️注意事项](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0)
-
-```kotlin
-interface MatchClassMethodSuspend : MatchClassMethod {
-    suspend fun invokeSuspend(joinPoint: ProceedJoinPointSuspend, methodName: String)
-    fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any?
-}
-```
 
 > [!TIP]\
-> 如果切点函数不是 suspend 的则不会回调 `invokeSuspend` 方法，还是回调 `invoke` 方法
+> 如果切点函数是 suspend [点此前往查看](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0)
+
 
 - [ProceedJoinPoint介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
 - [invoke返回值介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%88%87%E7%82%B9%E6%96%B9%E6%B3%95%E8%BF%94%E5%9B%9E%E5%80%BC)
