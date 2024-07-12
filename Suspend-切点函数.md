@@ -47,4 +47,7 @@ class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
 
 > [!TIP]\
 > 如果你不使用 `withContext` 函数，有可能会出现切点函数返回结果时的 `ClassCastException` 异常。使用这个切面处理类的好处是可以修改返回结果，可以调用其他 suspend 函数
+
+> [!CAUTION]\
+> 如果切点函数不是 `suspend` 函数，即使使用 `BasePointCutSuspend` 和 `MatchClassMethodSuspend` 也依旧会回调 `invoke` 方法，而不会回调 `invokeSuspend` 方法
  
