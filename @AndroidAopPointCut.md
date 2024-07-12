@@ -58,17 +58,10 @@ interface BasePointCut<T : Annotation> {
 }
 ```
 
-或者你的切点方法是 suspend 修饰的可以用下边这个 [⚠️⚠️⚠️注意事项](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0)
 
-```kotlin
-interface BasePointCutSuspend<T : Annotation>:BasePointCut<T> {
-    suspend fun invokeSuspend(joinPoint: ProceedJoinPointSuspend, anno: T)
-    fun invoke(joinPoint: ProceedJoinPoint, anno :T): Any?
-}
-```
 
 > [!TIP]\
-> 如果切点函数不是 suspend 的则不会回调 `invokeSuspend` 方法，还是回调 `invoke` 方法
+> 如果切点函数是 suspend [点此前往查看](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0)
 
 
 - [ProceedJoinPoint介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
