@@ -50,4 +50,36 @@ class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
 
 > [!CAUTION]\
 > 如果切点函数不是 `suspend` 函数，即使使用 `BasePointCutSuspend` 和 `MatchClassMethodSuspend` 也依旧会回调 `invoke` 方法，而不会回调 `invokeSuspend` 方法
+
+另外对于普通切面处理类不调用 `proceed()` 直接返回的，例如：
+
+```kotlin
+
+class MyAnnoCut3 : BasePointCut<MyAnno3> {
+    override fun invoke(joinPoint: ProceedJoinPoint, anno: MyAnno3): Any? {
+        Log.e("MyAnnoCut3", "====invoke=====")
+        return null
+    }
+}
+```
+suspend 的处理方式是
+
+```kotlin
+
+class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
+    override suspend fun invokeSuspend(joinPoint: ProceedJoinPointSuspend, anno: MyAnno3) {
+        withContext(Dispatchers.Main) {
+            ...
+            joinPoint.proceed(object :OnSuspendReturnListener{
+                override fun onReturn(proceedReturn: ProceedReturn): Any? {
+                    Log.e("MyAnnoCut3", "====invoke=====")
+                    return null
+                }
+
+            })
+        }
+
+    }
+}
+```
  
