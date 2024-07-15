@@ -72,7 +72,7 @@ class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
             ...
             joinPoint.proceed(object :OnSuspendReturnListener{
                 override fun onReturn(proceedReturn: ProceedReturn): Any? {
-                    Log.e("MyAnnoCut3", "====invoke=====")
+                    Log.e("MyAnnoCut3", "====invokeSuspend=====")
                     return null
                 }
 
