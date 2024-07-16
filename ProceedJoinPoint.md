@@ -6,15 +6,15 @@
 
 #### 1、执行原来方法的逻辑
 
-在这介绍下 在使用 ProceedJoinPoint 这个对象的 proceed() 或 proceed(args) 表示执行原来方法的逻辑，区别是：
+在这介绍下 在使用 `ProceedJoinPoint` 这个对象的 `proceed()` 或 `proceed(args)` 表示执行原来方法的逻辑，区别是：
 
-- proceed() 不传参，表示不改变当初的传入参数
-- proceed(args) 有参数，表示改写当时传入的参数，注意传入的参数个数，以及每个参数的类型要和切面方法保持一致
-- 不调用 proceed 就不会执行拦截切面方法内的代码
+- `proceed()` 不传参，表示不改变当初的传入参数
+- `proceed(args)` 有参数，表示改写当时传入的参数，注意传入的参数个数，以及每个参数的类型要和切面方法保持一致
+- 不调用 `proceed` 就不会执行拦截切面方法内的代码
 
 #### 2、执行下一个切面
 
-同一个方法存在多个注解或匹配切面时，proceed 表示进入下一个切面，那具体怎么处理的呢？
+同一个方法存在多个注解或匹配切面时，`proceed` 表示进入下一个切面，那具体怎么处理的呢？
 
 - 多个切面叠加到一个方法上时注解优先于匹配切面，注解切面之间从上到下依次执行
 - 调用 ```proceed``` 才会执行下一个切面，多个切面中最后一个切面执行 ```proceed``` 才会调用切入方法内的代码
@@ -27,7 +27,7 @@ ProceedJoinPointSuspend 新增两个包含 `OnSuspendReturnListener` 的 `procee
 
 - 新增的两个 `proceed` 方法 和 原本的 `proceed` 方法，逻辑和普通函数有所不同，调用后返回值不是切点函数的返回值，但其他逻辑和上边所述两点是一样的
 - 新增的两个 `proceed` 方法传入的 `OnSuspendReturnListener` 可以通过回调的 `ProceedReturn` 拿到切点函数返回值，并且通过 `onReturn` 可以修改切点函数的返回值
-- 新增的两个 `proceedIgnoreOther` 方法是
+- 新增的两个 `proceedIgnoreOther` 方法是不再执行切点函数并修改切点函数的返回值 [详情点此查看](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0#%E5%8F%A6%E5%A4%96%E5%AF%B9%E4%BA%8E%E6%99%AE%E9%80%9A%E5%88%87%E9%9D%A2%E5%A4%84%E7%90%86%E7%B1%BB%E4%B8%8D%E8%B0%83%E7%94%A8-proceed-%E7%9B%B4%E6%8E%A5%E8%BF%94%E5%9B%9E%E7%9A%84%E4%BE%8B%E5%A6%82)
 
 
 ## args
