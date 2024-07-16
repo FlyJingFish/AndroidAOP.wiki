@@ -21,6 +21,13 @@
 - 在前边切面中调用 ```proceed(args)``` 可更新方法传入参数，并在下一个切面中也会拿到上一层更新的参数
 - 存在异步调用 ```proceed``` 时，第一个异步调用 ```proceed``` 切面的返回值（就是 invoke 的返回值）就是切入方法的返回值；否则没有异步调用 ```proceed```，则返回值就是最后一个切面的返回值
 
+#### 3、`ProceedJoinPointSuspend` 的 `proceed` 方法
+
+ProceedJoinPointSuspend 新增两个包含 `OnSuspendReturnListener` 的 `proceed` 方法，新增两个包含 `OnSuspendReturnListener2` 的 `proceedIgnoreOther` 方法
+
+- 新增的两个 `proceed` 方法 和 原本的 `proceed` 方法，逻辑和普通函数有所不同，调用后返回值不是切点函数的返回值，但其他逻辑和上边所述两点是一样的
+- 新增的两个 `proceed` 方法传入的 `OnSuspendReturnListener` 可以通过回调的 `ProceedReturn` 拿到切点函数返回值，并且通过 `onReturn` 可以修改切点函数的返回值
+- 新增的两个 `proceedIgnoreOther` 方法是
 
 
 ## args
