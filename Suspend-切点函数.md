@@ -51,7 +51,7 @@ class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
 > [!CAUTION]\
 > 如果切点函数不是 `suspend` 函数，即使使用 `BasePointCutSuspend` 和 `MatchClassMethodSuspend` 也依旧会回调 `invoke` 方法，而不会回调 `invokeSuspend` 方法
 
-另外对于普通切面处理类不调用 `proceed()` 直接返回的，例如：
+#### 另外对于普通切面处理类不调用 `proceed()` 直接返回的，例如：
 
 ```kotlin
 
