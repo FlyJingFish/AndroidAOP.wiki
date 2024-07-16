@@ -4,4 +4,4 @@
 
 ### getReturnType()
 
-suspend 函数真正的返回值类型
+suspend 函数真正的返回值类型，但也有可能获取失败返回 Object 类型
