@@ -65,7 +65,7 @@ class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
             joinPoint.proceed(object :OnSuspendReturnListener{
                 override fun onReturn(proceedReturn: ProceedReturn): Any? {
                     // 在此获得返回值类型
-                    Log.e("MyAnnoCut3", "====onReturn=====${proceedReturn.returnType}")
+                    Log.e("MyAnnoCut3", "====onReturn=====${proceedReturn.getReturnType()}")
                     return (proceedReturn.proceed() as Int)+100
                 }
 
