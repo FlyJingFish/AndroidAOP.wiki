@@ -70,8 +70,8 @@ class MyAnnoCut3 : BasePointCutSuspend<MyAnno3> {
     override suspend fun invokeSuspend(joinPoint: ProceedJoinPointSuspend, anno: MyAnno3) {
         withContext(Dispatchers.Main) {
             ...
-            joinPoint.proceedIgnoreOther(object :OnSuspendReturnListener{
-                override fun onReturn(proceedReturn: ProceedReturn): Any? {
+            joinPoint.proceedIgnoreOther(object :OnSuspendReturnListener2{
+                override fun onReturn(proceedReturn: ProceedReturn2): Any? {
                     Log.e("MyAnnoCut3", "====invokeSuspend=====")
                     return null
                 }
