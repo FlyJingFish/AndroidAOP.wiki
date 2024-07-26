@@ -343,7 +343,7 @@ class MatchAll : MatchClassMethod {
     }
 }
 ```
-`*` 代替了 `类名` 或者代替一部分的 `包名+类名`，该例代表 `com.flyjingfish.androidaop` 包以及子包下的所有类
+`*` 代替了 `类名` 或者代替`一部分的包名+类名`，该例代表 `com.flyjingfish.androidaop` 包以及子包下的所有类
 
 ## 匹配规则
 
