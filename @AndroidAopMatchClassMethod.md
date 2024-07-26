@@ -318,7 +318,7 @@ class MatchSuspend : MatchClassMethod {
 )
 class MatchAllMethod : MatchClassMethod {
     override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
-        Log.e("MatchMainAllMethod", "AllMethod======" + methodName);
+        Log.e("MatchMainAllMethod", "AllMethod======$methodName");
         return joinPoint.proceed()
     }
 }
@@ -338,7 +338,7 @@ class MatchAllMethod : MatchClassMethod {
 )
 class MatchAll : MatchClassMethod {
     override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
-        Log.e("MatchAll", "methodName======${joinPoint.targetClass}--${joinPoint.targetMethod.name}--${joinPoint.targetMethod.parameterTypes.toList()}");
+        Log.e("MatchAll", "---->${joinPoint.targetClass}--${joinPoint.targetMethod.name}--${joinPoint.targetMethod.parameterTypes.toList()}");
         return joinPoint.proceed()
     }
 }
