@@ -326,14 +326,34 @@ class MatchAllMethod : MatchClassMethod {
 方法名部分只写一个，并且填 * 即可匹配所有方法
 
 
+#### 例九
+
+想要匹配一个包下的所有类的所有方法
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.androidaop.*",
+    methodName = ["*"],
+    type = MatchType.SELF
+)
+class MatchAll : MatchClassMethod {
+    override fun invoke(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("MatchAll", "methodName======${joinPoint.targetClass}--${joinPoint.targetMethod.name}--${joinPoint.targetMethod.parameterTypes.toList()}");
+        return joinPoint.proceed()
+    }
+}
+```
+
+
 ## 匹配规则
 
 可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
 
 ### 模糊匹配
  
-- 1、methodName 有且只有一个方法名为 * 的则匹配类中的所有方法 [如上边的例八](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E5%85%AB)
-- 2、methodName 只写方法名但不写返回类型和参数类型也是模糊匹配，这将会使目标类中所有同名方法都加入切点
+- 1、targetClassName 最后以 `.*` 结尾，并且 `type = MatchType.SELF` 时，则匹配该包下所有类，包括子包 [如上边的例九](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E5%85%AB)
+- 2、methodName 有且只有一个方法名为 `*` 的则匹配类中的所有方法 [如上边的例八](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E5%85%AB)
+- 3、methodName 只写方法名但不写返回类型和参数类型也是模糊匹配，这将会使目标类中所有同名方法都加入切点
 
 ### 精准匹配
 
