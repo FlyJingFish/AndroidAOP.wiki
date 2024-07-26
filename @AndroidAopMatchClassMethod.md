@@ -343,7 +343,7 @@ class MatchAll : MatchClassMethod {
     }
 }
 ```
-
+* 代替了类名或者代替一部分的包名+类名，该例代表 `com.flyjingfish.androidaop` 包以及子包下的所有类
 
 ## 匹配规则
 
@@ -351,8 +351,8 @@ class MatchAll : MatchClassMethod {
 
 ### 模糊匹配
  
-- 1、targetClassName 最后以 `.*` 结尾，并且 `type = MatchType.SELF` 时，则匹配该包下所有类，包括子包 [如上边的例九](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E5%85%AB)
-- 2、methodName 有且只有一个方法名为 `*` 的则匹配类中的所有方法 [如上边的例八](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E5%85%AB)
+- 1、targetClassName 最后以 `.*` 结尾，并且 `type = MatchType.SELF` 时，则匹配该包下所有类，包括子包 [如上边的例九](#%E4%BE%8B%E4%B9%9D)
+- 2、methodName 有且只有一个方法名为 `*` 的则匹配类中的所有方法 [如上边的例八](#%E4%BE%8B%E5%85%AB)
 - 3、methodName 只写方法名但不写返回类型和参数类型也是模糊匹配，这将会使目标类中所有同名方法都加入切点
 
 ### 精准匹配
