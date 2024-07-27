@@ -26,7 +26,9 @@ type 有四种类型（不设置默认 ```EXTENDS```）：
 
 ⚠️⚠️⚠️ 不是所有类都可以Hook进去，```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。例如：如果这个类（如：Toast）在 **android.jar** 里边是不行的
 
-#### **excludeClasses** 是排除掉继承关系中的一些类，可以设置多个，且 type 不是 SELF 才有效
+#### **excludeClasses** 
+- 如果 targetClassName 是类名，就是排除掉继承关系中的一些类，可以设置多个，且 type 不是 SELF 才有效
+- 如果 targetClassName 是包名，就是排除掉匹配到的一些类，可以设置多个，且 type 是 SELF 才有效
 
 
 
@@ -69,7 +71,7 @@ public class MatchActivityMethod implements MatchClassMethod {
 }
 ```
 
-**⚠️注意：对于匹配子类方法的，如果子类没有重写匹配的方法，是无效的，另外对同一个类的同一个方法不要做多次匹配，否则只有一个会生效**
+**⚠️注意：对于匹配子类方法的，如果子类没有重写匹配的方法，是无效的**
 
 #### 例二
 
