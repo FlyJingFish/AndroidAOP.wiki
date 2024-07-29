@@ -114,7 +114,7 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 > 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
 > 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
 
-### 举例
+## 各种场景示例
 
 #### 例一
 
