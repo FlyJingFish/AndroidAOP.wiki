@@ -178,7 +178,7 @@ invoke 回调的 methodName 也不是 onClick 而是编译时自动生成的方�
 
 #### 例三
 
-目标类有多个重名方法，只想匹配某一个方法（下文有提到精准匹配规则）
+目标类有多个重名方法，只想匹配某一个方法（上文有提到精准匹配规则）
 
 ```java
 package com.flyjingfish.test_lib;
