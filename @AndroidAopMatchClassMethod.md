@@ -49,6 +49,71 @@ interface MatchClassMethod {
 - [ProceedJoinPoint介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
 - [invoke返回值介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%88%87%E7%82%B9%E6%96%B9%E6%B3%95%E8%BF%94%E5%9B%9E%E5%80%BC)
 
+
+## 匹配规则
+
+可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
+
+### 模糊匹配
+ 
+- 1、targetClassName 最后以 `.*` 结尾且有其他字符，并且 `type = MatchType.SELF` 时，则匹配该包下所有类，包括子包 [如上边的例九](#%E4%BE%8B%E4%B9%9D)
+- 2、methodName 有且只有一个方法名为 `*` 的则匹配类中的所有方法 [如上边的例八](#%E4%BE%8B%E5%85%AB)
+- 3、methodName 只写方法名但不写返回类型和参数类型也是模糊匹配，这将会使目标类中所有同名方法都加入切点
+
+> [!TIP]\
+> 对于匹配包名的我是强烈不建议这么做的，侵入代码过多，而且打包速度明显下降。建议只做调试、日志之用，原方法应全部放行
+
+
+### 精准匹配
+
+methodName 方法名写上返回类型、参数类型，这样就可以精准到一个方法加入切点（精准匹配异常时会自动退化到模糊匹配）
+
+匹配的写法公式： **返回值类型 方法名(参数类型,参数类型...)**
+
+
+- 返回值类型 可以不用写
+- 方法名 必须写
+- 参数类型 可以不用写，写的话用 **()** 包裹起来，多个参数类型用 **,** 隔开，没有参数就只写 **()**
+- 返回值类型 和 方法名 之间用空格隔开
+- 返回值类型 和 参数类型 不写的话就是不验证
+- **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
+- 如果函数是 ```suspend``` 修饰的，那 返回值类型 无论是什么类型都写 ```suspend``` ，参数类型 还是按上述几点来写
+- 对于存在泛型信息的（例如集合List）必须抹除泛型信息
+
+下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
+
+（有发现不全的可以跟我反馈）
+
+| Kotlin 类型 |       Java 类型       |
+|-----------|:-------------------:|
+| Int       |         int         |
+| Short     |        short        |               
+| Byte      |        byte         |               
+| Char      |        char         |               
+| Long      |        long         |               
+| Float     |        float        |               
+| Double    |       double        |               
+| Boolean   |       boolean       |  
+| Int?      |  java.lang.Integer  |
+| Short?    |   java.lang.Short   |               
+| Byte?     |   java.lang.Byte    |               
+| Char?     | java.lang.Character |               
+| Long?     |   java.lang.Long    |               
+| Float?    |   java.lang.Float   |               
+| Double?   |  java.lang.Double   |               
+| Boolean?  |  java.lang.Boolean  |  
+| String    |  java.lang.String   |  
+| Unit（或不写）      |        void         |  
+| Unit?     |   java.lang.Void    |  
+| Any       |  java.lang.Object   |   
+
+其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
+
+
+> [!TIP]\
+> 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
+> 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
+
 ### 举例
 
 #### 例一
@@ -349,68 +414,6 @@ class MatchAll : MatchClassMethod {
 
 2、当然 methodName 部分依旧可以填写多个模糊匹配甚至精准匹配的方法名
 
-## 匹配规则
 
-可以看到上述例子中有的设置的方法名就只写了方法名，有的也写上了返回值类型和参数类型，下边介绍下
-
-### 模糊匹配
- 
-- 1、targetClassName 最后以 `.*` 结尾且有其他字符，并且 `type = MatchType.SELF` 时，则匹配该包下所有类，包括子包 [如上边的例九](#%E4%BE%8B%E4%B9%9D)
-- 2、methodName 有且只有一个方法名为 `*` 的则匹配类中的所有方法 [如上边的例八](#%E4%BE%8B%E5%85%AB)
-- 3、methodName 只写方法名但不写返回类型和参数类型也是模糊匹配，这将会使目标类中所有同名方法都加入切点
-
-> [!TIP]\
-> 对于匹配包名的我是强烈不建议这么做的，侵入代码过多，而且打包速度明显下降。建议只做调试、日志之用，原方法应全部放行
-
-
-### 精准匹配
-
-methodName 方法名写上返回类型、参数类型，这样就可以精准到一个方法加入切点（精准匹配异常时会自动退化到模糊匹配）
-
-匹配的写法公式： **返回值类型 方法名(参数类型,参数类型...)**
-
-
-- 返回值类型 可以不用写
-- 方法名 必须写
-- 参数类型 可以不用写，写的话用 **()** 包裹起来，多个参数类型用 **,** 隔开，没有参数就只写 **()**
-- 返回值类型 和 方法名 之间用空格隔开
-- 返回值类型 和 参数类型 不写的话就是不验证
-- **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
-- 如果函数是 ```suspend``` 修饰的，那 返回值类型 无论是什么类型都写 ```suspend``` ，参数类型 还是按上述几点来写
-- 对于存在泛型信息的（例如集合List）必须抹除泛型信息
-
-下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
-
-（有发现不全的可以跟我反馈）
-
-| Kotlin 类型 |       Java 类型       |
-|-----------|:-------------------:|
-| Int       |         int         |
-| Short     |        short        |               
-| Byte      |        byte         |               
-| Char      |        char         |               
-| Long      |        long         |               
-| Float     |        float        |               
-| Double    |       double        |               
-| Boolean   |       boolean       |  
-| Int?      |  java.lang.Integer  |
-| Short?    |   java.lang.Short   |               
-| Byte?     |   java.lang.Byte    |               
-| Char?     | java.lang.Character |               
-| Long?     |   java.lang.Long    |               
-| Float?    |   java.lang.Float   |               
-| Double?   |  java.lang.Double   |               
-| Boolean?  |  java.lang.Boolean  |  
-| String    |  java.lang.String   |  
-| Unit（或不写）      |        void         |  
-| Unit?     |   java.lang.Void    |  
-| Any       |  java.lang.Object   |   
-
-其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
-
-
-> [!TIP]\
-> 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
-> 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
  
 
