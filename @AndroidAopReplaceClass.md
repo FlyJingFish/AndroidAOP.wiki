@@ -70,8 +70,58 @@
 具体写法要求看下边的使用方法
 
 
+## 二 、@AndroidAopReplaceMethod 匹配规则
 
-## 二、使用方法
+可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
+
+
+### 与 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99) 不同的是这个必须是精准匹配，写法如下：
+
+
+匹配的写法公式： **返回值类型 方法名(参数类型,参数类型...)**
+
+
+- 返回值类型、方法名、参数类型必须写全
+- 参数类型 用 **()** 包裹起来，多个参数类型用 **,** 隔开，没有参数就只写 **()**
+- 返回值类型 和 方法名 之间用空格隔开
+- **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
+- 如果函数是 ```suspend``` 修饰的，那 返回值类型 无论是什么类型都写 ```suspend``` ，参数类型 还是按上述几点来写
+- 对于存在泛型信息的（例如集合List）必须抹除泛型信息
+
+下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
+
+（有发现不全的可以跟我反馈）
+
+| Kotlin 类型 |       Java 类型       |
+|-----------|:-------------------:|
+| Int       |         int         |
+| Short     |        short        |               
+| Byte      |        byte         |               
+| Char      |        char         |               
+| Long      |        long         |               
+| Float     |        float        |               
+| Double    |       double        |               
+| Boolean   |       boolean       |  
+| Int?      |  java.lang.Integer  |
+| Short?    |   java.lang.Short   |               
+| Byte?     |   java.lang.Byte    |               
+| Char?     | java.lang.Character |               
+| Long?     |   java.lang.Long    |               
+| Float?    |   java.lang.Float   |               
+| Double?   |  java.lang.Double   |               
+| Boolean?  |  java.lang.Boolean  |  
+| String    |  java.lang.String   |  
+| Unit（或不写）      |        void         |  
+| Unit?     |   java.lang.Void    |  
+| Any       |  java.lang.Object   |   
+
+其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
+
+> [!TIP]\
+> 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
+> 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
+
+## 三、使用方法
 
 - Java写法
 ```java
@@ -133,54 +183,3 @@ object ReplaceGetData {
     }
 }
 ```
-
-## 三 、@AndroidAopReplaceMethod 匹配规则
-
-可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
-
-
-### 与 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99) 不同的是这个必须是精准匹配，写法如下：
-
-
-匹配的写法公式： **返回值类型 方法名(参数类型,参数类型...)**
-
-
-- 返回值类型、方法名、参数类型必须写全
-- 参数类型 用 **()** 包裹起来，多个参数类型用 **,** 隔开，没有参数就只写 **()**
-- 返回值类型 和 方法名 之间用空格隔开
-- **返回值类型 和 参数类型 都要用 Java 的类型表示**，除了 8 种基本类型之外，其他引用类型都是 **包名.类名**
-- 如果函数是 ```suspend``` 修饰的，那 返回值类型 无论是什么类型都写 ```suspend``` ，参数类型 还是按上述几点来写
-- 对于存在泛型信息的（例如集合List）必须抹除泛型信息
-
-下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
-
-（有发现不全的可以跟我反馈）
-
-| Kotlin 类型 |       Java 类型       |
-|-----------|:-------------------:|
-| Int       |         int         |
-| Short     |        short        |               
-| Byte      |        byte         |               
-| Char      |        char         |               
-| Long      |        long         |               
-| Float     |        float        |               
-| Double    |       double        |               
-| Boolean   |       boolean       |  
-| Int?      |  java.lang.Integer  |
-| Short?    |   java.lang.Short   |               
-| Byte?     |   java.lang.Byte    |               
-| Char?     | java.lang.Character |               
-| Long?     |   java.lang.Long    |               
-| Float?    |   java.lang.Float   |               
-| Double?   |  java.lang.Double   |               
-| Boolean?  |  java.lang.Boolean  |  
-| String    |  java.lang.String   |  
-| Unit（或不写）      |        void         |  
-| Unit?     |   java.lang.Void    |  
-| Any       |  java.lang.Object   |   
-
-其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
-
-> [!TIP]\
-> 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
-> 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
