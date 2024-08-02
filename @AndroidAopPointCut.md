@@ -50,7 +50,7 @@ public @interface CustomIntercept {
 
 ## 二、创建切面处理类
 
-切面处理类需要实现 BasePointCut 或 BasePointCutSuspend 接口，在 invoke 或 invokeSuspend 中处理切面逻辑
+切面处理类需要实现 BasePointCut 接口，在 invoke 中处理切面逻辑
 
 ```kotlin
 interface BasePointCut<T : Annotation> {
