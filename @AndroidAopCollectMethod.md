@@ -36,7 +36,7 @@
 - ```DIRECT_EXTENDS``` 表示匹配的是 **<em><strong>直接继承于</strong></em>** 注解方法参数 所设置的类
 - ```LEAF_EXTENDS``` 表示匹配的是 **<em><strong>末端继承（就是没有子类了）</strong></em>** 注解方法参数 所设置的类
 
-> **💡💡💡如果设置参数为Object或Any时，则此项设置将会被忽略**
+> **💡💡💡如果设置参数为Object或Any时，则此项设置将会被忽略，但是 `regex` 必须要填写**
 
 
 ### regex 填写 `正则表达式`
@@ -59,24 +59,28 @@ object InitCollect {
 
     @AndroidAopCollectMethod
     @JvmStatic
+    //收集继承自 SubApplication 的类，并回调他的实例对象
     fun collect(sub: SubApplication){
       collects.add(sub)
     }
 
     @AndroidAopCollectMethod
     @JvmStatic
+    //收集继承自 SubApplication 的类，并回调他的 class 对象
     fun collect2(sub:Class<out SubApplication>){
       collectClazz.add(sub)
     }
 
     @AndroidAopCollectMethod(regex = ".*?\\$\\\$Router")
     @JvmStatic
+    //收集符合 regex 正则表达式的类，并回调他的 class 对象。亦可结合继承使用
     fun collectRouterClassRegex(sub:Class<out Any>){
         Log.e("InitCollect", "----collectRouterClassRegexClazz----$sub")
     }
 
     @AndroidAopCollectMethod(regex = ".*?\\$\\\$Router")
     @JvmStatic
+    //收集符合 regex 正则表达式的类，并回调他的实例对象。亦可结合继承使用
     fun collectRouterClassRegex(sub:Any){
         Log.e("InitCollect", "----collectRouterClassRegexObject----$sub")
     }
