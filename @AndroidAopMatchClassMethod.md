@@ -34,7 +34,7 @@ type 有四种类型（不设置默认 ```EXTENDS```）：
 
 ## 创建切面处理类
 
-切面处理类需要实现 MatchClassMethod 或 MatchClassMethodSuspend 接口，在 invoke 中处理切面逻辑
+切面处理类需要实现 MatchClassMethod 接口，在 invoke 中处理切面逻辑
 
 ```kotlin
 interface MatchClassMethod {
