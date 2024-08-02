@@ -5,7 +5,7 @@
 
 
 ```kotlin
-@AndroidAopMatchClassMethod(
+@AndroidAopCollectMethod(
     /**
      * 收集的类型
      */
