@@ -66,7 +66,7 @@
 
 - 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
 
-### @AndroidAopReplaceMethod
+### @AndroidAopReplaceNew
 
 ```kotlin
 @AndroidAopReplaceMethod(
