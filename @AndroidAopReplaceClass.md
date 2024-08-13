@@ -85,7 +85,7 @@
 
 - 如果方法返回类型不为空，则会将new出来的对象回调到这个方法，否则只会替换 new 之后的类名
 
-- 必须以 <init> 开头，不写返回类型，其他的匹配规则和 @AndroidAopReplaceMethod 一样
+- 必须以 `<init>` 开头，不写返回类型，其他的匹配规则和 @AndroidAopReplaceMethod 一样
 
 ## 二 、匹配规则
 
