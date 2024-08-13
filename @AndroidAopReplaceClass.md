@@ -46,6 +46,27 @@
 -另外注意 当 type 不是 [SELF] 时会拖慢打包速度，请酌情使用，能不用尽量不用
 ```
 
+
+
+### @AndroidAopReplaceNew
+
+```kotlin
+@AndroidAopReplaceNew(
+        "<init>（参数类型）"
+)
+```
+
+
+- 注解的方法必须是公共且静态的，但方法名随便定义
+
+- 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
+
+- 方法参数只能是一个，并且参数是替换后的类
+
+- 如果方法返回类型不为空，则会将new出来的对象回调到这个方法，否则只会替换 new 之后的类名
+
+- 必须以 `<init>` 开头，不写返回类型，其他的匹配规则和 @AndroidAopReplaceMethod 一样
+
 ### @AndroidAopReplaceMethod
 
 ```kotlin
@@ -66,26 +87,9 @@
 
 - 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
 
-### @AndroidAopReplaceNew
-
-```kotlin
-@AndroidAopReplaceMethod(
-        "<init>（参数类型）"
-)
-```
+- 如果填写的被替换的方法以 `<init>` 开头，则功能类似 @AndroidAopReplaceNew ，不同的是这只会收集 new 出来的类。方法必须只有一个参数就是定义的被替换类，并且返回类型不可以为空
 
 具体写法要求看下边的使用方法
-
-
-- 注解的方法必须是公共且静态的，但方法名随便定义
-
-- 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
-
-- 方法参数只能是一个，并且参数是替换后的类
-
-- 如果方法返回类型不为空，则会将new出来的对象回调到这个方法，否则只会替换 new 之后的类名
-
-- 必须以 `<init>` 开头，不写返回类型，其他的匹配规则和 @AndroidAopReplaceMethod 一样
 
 ## 二 、匹配规则
 
@@ -198,5 +202,32 @@ object ReplaceGetData {
         Log.e("ReplaceGetData","getData")
         return mainActivity.getData(num + 1)
     }
+}
+```
+
+- 构造方法
+
+```kotlin
+@AndroidAopReplaceClass(value = "com.flyjingfish.test_lib.TestMatch",type = MatchType.EXTENDS)
+object ReplaceTestMatch {
+    //替换new 出来的对象，参数就是替换后的，如果返回值为空则不回调此方法，反之回调此方法
+    @AndroidAopReplaceNew("<init>()")
+    @JvmStatic
+    fun newTestMatch2(testBean: TestMatch3){
+    }
+
+    //返回类型不可以为空，参数只能有一个就是被替换类，起到收集的作用
+    @AndroidAopReplaceMethod("<init>(int)")
+    @JvmStatic
+    fun getTestBean(testBean: TestMatch) : TestMatch{
+        return TestMatch(2)
+    }
+
+    @AndroidAopReplaceMethod("void test1()")
+    @JvmStatic
+    fun test1(testBean: TestMatch) {
+        Log.e("test1","ReplaceTestMatch==label="+testBean.label)
+    }
+
 }
 ```
