@@ -66,9 +66,26 @@
 
 - 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
 
+### @AndroidAopReplaceMethod
+
+```kotlin
+@AndroidAopReplaceMethod(
+        "<init>（参数类型）"
+)
+```
 
 具体写法要求看下边的使用方法
 
+
+- 注解的方法必须是公共且静态的，但方法名随便定义
+
+- 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
+
+- 方法参数只能是一个，并且参数是替换后的类
+
+- 如果方法返回类型不为空，则会将new出来的对象回调到这个方法，否则只会替换 new 之后的类名
+
+- 必须以 <init> 开头，不写返回类型，其他的匹配规则和 @AndroidAopReplaceMethod 一样
 
 ## 二 、匹配规则
 
