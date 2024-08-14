@@ -145,7 +145,8 @@
 
 ## 三、使用方法
 
-- Java写法
+### Java写法
+
 ```java
 @AndroidAopReplaceClass(
         "android.widget.Toast"
@@ -177,7 +178,7 @@ public class ReplaceToast {
 
 该例意思就是凡是代码中写```Toast.makeText```和```Toast.show```的地方都被替换成```ReplaceToast.makeText```和```ReplaceToast.show```
 
-- Kotlin写法
+### Kotlin写法
 ```kotlin
 @AndroidAopReplaceClass("android.util.Log")
 object ReplaceLog {
@@ -206,7 +207,7 @@ object ReplaceGetData {
 }
 ```
 
-- 构造方法
+### 构造方法
 
 ```kotlin
 @AndroidAopReplaceClass(value = "com.flyjingfish.test_lib.TestMatch",type = MatchType.EXTENDS)
@@ -239,10 +240,10 @@ object ReplaceTestMatch {
 
 上边三种使用方式都可以替换 new 的对象不同的是
 
-a. 第1种直接替换 new 的类名（直接换掉了类型）
+- 第1种直接替换 new 的类名（直接换掉了类型）
 
-b. 第2种不但替换了 new 的类名，并且会回调到方法内，在此返回的对象也将会换掉刚刚 new 出来的对象（两者区别就是返回类型是否为空）
+- 第2种不但替换了 new 的类名，并且会回调到方法内，在此返回的对象也将会换掉刚刚 new 出来的对象（两者区别就是返回类型是否为空）
 
-c. 第3种与前两者不同的是它 **不会替换 new 的类名**，但是会回调到方法内，在此返回的对象将会换掉刚刚 new 出来的对象。并且定义的参数有且只有一个必须是 @AndroidAopReplaceClass 定义的类型，返回类型不可为空
+- 第3种与前两者不同的是它 **不会替换 new 的类名**，但是会回调到方法内，在此返回的对象将会换掉刚刚 new 出来的对象。并且定义的参数有且只有一个必须是 @AndroidAopReplaceClass 定义的类型，返回类型不可为空
 
-d. @AndroidAopReplaceNew 定义的函数有且只有一个参数，参数类型可以是除了基础类型以外的任何类型
+- @AndroidAopReplaceNew 定义的函数有且只有一个参数，参数类型可以是除了基础类型以外的任何类型
