@@ -210,14 +210,14 @@ object ReplaceGetData {
 @AndroidAopReplaceClass(value = "com.flyjingfish.test_lib.TestMatch",type = MatchType.EXTENDS)
 object ReplaceTestMatch {
     
-    @AndroidAopReplaceNew("<init>()")
+    @AndroidAopReplaceNew
     @JvmStatic
     fun newTestMatch1(testBean: TestMatch3){
        //替换 new 后边的类名，参数类型就是替换后的类型，此方法返回类型为空，不会回调此方法
     }
 
     
-    @AndroidAopReplaceNew("<init>(int,int)")
+    @AndroidAopReplaceNew
     @JvmStatic
     fun newTestMatch2(testBean: TestMatch3):TestMatch{
        //替换 new 后边的类名，参数类型就是替换后的类型，此方法返回类型不为空，则将回调此方法，并且返回的对象将会替换 new 出来的对象
