@@ -56,7 +56,7 @@
 )
 ```
 
-简单讲这个方法就是将 `new Thread()` 变成 `new MyThread()`
+举个例子这个方法就是将 `new Thread()` 变成 `new MyThread()`
 
 - 注解的方法必须是公共且静态的，但方法名随便定义
 
@@ -211,24 +211,36 @@ object ReplaceGetData {
 ```kotlin
 @AndroidAopReplaceClass(value = "com.flyjingfish.test_lib.TestMatch",type = MatchType.EXTENDS)
 object ReplaceTestMatch {
-    //替换new 出来的对象，参数就是替换后的，如果返回值为空则不回调此方法，反之回调此方法
+    
     @AndroidAopReplaceNew("<init>()")
     @JvmStatic
-    fun newTestMatch2(testBean: TestMatch3){
+    fun newTestMatch1(testBean: TestMatch3){
+       //替换 new 后边的类名，参数类型就是替换后的类型，此方法返回类型为空，不会回调此方法
     }
 
-    //返回类型不可以为空，参数只能有一个就是被替换类，起到收集的作用
+    
+    @AndroidAopReplaceNew("<init>(int,int)")
+    @JvmStatic
+    fun newTestMatch2(testBean: TestMatch3):TestMatch{
+       //替换 new 后边的类名，参数类型就是替换后的类型，此方法返回类型不为空，则将回调此方法，并且返回的对象将会替换 new 出来的对象
+       return new TestMatch()
+    }
+
+    
     @AndroidAopReplaceMethod("<init>(int)")
     @JvmStatic
     fun getTestBean(testBean: TestMatch) : TestMatch{
+        //参数只能有一个就是被替换类，返回类型不可以为空，方法返回的对象将会替换 new 出来的对象
         return TestMatch(2)
-    }
-
-    @AndroidAopReplaceMethod("void test1()")
-    @JvmStatic
-    fun test1(testBean: TestMatch) {
-        Log.e("test1","ReplaceTestMatch==label="+testBean.label)
     }
 
 }
 ```
+
+上边三种使用方式都可以替换 new 的对象不同的是
+
+a. 第1种直接替换 new 的类名（直接换掉了类型）
+
+b. 第2种不但替换了 new 的类名，并且会回调到方法内，在此返回的对象也将会换掉刚刚 new 出来的对象
+
+c. 第3种与前两者不同的是它 **不会替换 new 的类名**，但是在此返回的对象将会换掉刚刚 new 出来的对象。并且定义的参数必须是 @AndroidAopReplaceClass 定义的类型
