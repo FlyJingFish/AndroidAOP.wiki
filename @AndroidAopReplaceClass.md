@@ -92,7 +92,7 @@
 
 具体写法要求看下边的使用方法
 
-## 二 、匹配规则
+## 二、匹配规则
 
 可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
 
@@ -143,7 +143,7 @@
 > 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
 > 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
 
-## 三、使用方法
+## 三、使用案例
 
 ### Java写法
 
