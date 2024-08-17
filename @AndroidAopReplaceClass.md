@@ -96,7 +96,7 @@
 
 ## 二、匹配规则
 
-可以看到上述例子中都写上了返回值类型和参数类型，下边介绍下
+可以看到下边例子中都写上了返回值类型和参数类型，下边介绍下
 
 
 **与 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E5%8C%B9%E9%85%8D%E8%A7%84%E5%88%99) 不同的是这个必须是精准匹配，写法如下：**
