@@ -30,7 +30,7 @@ ProceedJoinPointSuspend 新增两个包含 `OnSuspendReturnListener` 的 `procee
 - 新增的两个 `proceedIgnoreOther` 方法是不再执行切点函数内代码并修改切点函数的返回值 [详情点此查看](https://github.com/FlyJingFish/AndroidAOP/wiki/Suspend-%E5%88%87%E7%82%B9%E5%87%BD%E6%95%B0#%E5%8F%A6%E5%A4%96%E5%AF%B9%E4%BA%8E%E6%99%AE%E9%80%9A%E5%88%87%E9%9D%A2%E5%A4%84%E7%90%86%E7%B1%BB%E4%B8%8D%E8%B0%83%E7%94%A8-proceed-%E7%9B%B4%E6%8E%A5%E8%BF%94%E5%9B%9E%E7%9A%84%E4%BE%8B%E5%A6%82)
 
 
-## args
+## getArgs
 
 就是切点方法被调用时的传入的所有参数
 
@@ -40,7 +40,7 @@ ProceedJoinPointSuspend 新增两个包含 `OnSuspendReturnListener` 的 `procee
 
 和 args 一样的东西，只是引用地址不同，数组里边的对象引用地址相同，在同一个方法存在多个注解或匹配切面时，调用 proceed(args) 会改变 args 引用地址，或者改变args里边的引用地址，通过 getOriginalArgs() 可以拿到最初进切点方法时参数
 
-## target
+## getTarget
 
 如果切点方法不是静态方法，target 就是切点方法所在对象，如果切点方法是静态方法，target 就是 null
 
