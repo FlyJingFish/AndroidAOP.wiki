@@ -50,7 +50,7 @@ PS：ProceedJoinPoint.target 如果为null的话是因为注入的方法是静�
 
 ## getTargetMethod()
 
-返回切点方法相关信息，例如方法名，参数名，参数类型，返回类型等等……具体的可以在代码里去查看
+返回切点方法相关信息，例如方法名，参数名，参数类型，返回类型等等……具体的可以在方法返回的类里(AopMethod)去查看
 
 [这块有关于 lambda 表达式的 getTargetMethod 是咋回事介绍](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E4%BE%8B%E4%BA%8C)
 
