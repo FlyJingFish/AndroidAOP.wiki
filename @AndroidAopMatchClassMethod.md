@@ -358,7 +358,7 @@ class MainActivity: BaseActivity2() {
 }
 ```
 
-精准匹配写法如下，匹配的函数返回值类型无论是哪种，都写 ```suspend``` ,具体说明看下文的[精准匹配部分](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D)
+精准匹配写法如下，匹配的函数返回值类型无论是哪种，都写 ```suspend``` ,具体说明看上文的[精准匹配部分](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod#%E7%B2%BE%E5%87%86%E5%8C%B9%E9%85%8D)
 
 ```kotlin
 @AndroidAopMatchClassMethod(
