@@ -1,7 +1,7 @@
 ## 概述
 欢迎使用 AndroidAOP wiki文档，点击右侧导航栏看你想看的内容👉👉👉
 
-建议您先通过浏览[首页](https://github.com/FlyJingFish/AndroidAOP)来快速了解本库的使用方法，形成大致思路，然后再来阅读 wiki 文档。
+建议您先通过浏览[首页](https://github.com/FlyJingFish/AndroidAOP?tab=readme-ov-file#%E6%AD%A4%E5%A4%96%E6%9C%AC%E5%BA%93%E4%B9%9F%E5%90%8C%E6%A0%B7%E6%94%AF%E6%8C%81%E8%AE%A9%E4%BD%A0%E8%87%AA%E5%B7%B1%E5%81%9A%E5%88%87%E9%9D%A2%E5%AE%9E%E7%8E%B0%E8%B5%B7%E6%9D%A5%E9%9D%9E%E5%B8%B8%E7%AE%80%E5%8D%95)来快速了解本库的使用方法，形成大致思路，然后再来阅读 wiki 文档。
 
 选择合适的方式可以写出优美的代码，遇到问题请优先通过浏览wiki文档解决，解决不了的再去首页[加群](https://github.com/FlyJingFish/AndroidAOP?tab=readme-ov-file#%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F)交流
 
