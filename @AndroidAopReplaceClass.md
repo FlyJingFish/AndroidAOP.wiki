@@ -90,7 +90,10 @@
 
 - 填写的被替换的方法必须是属于 @AndroidAopReplaceClass 填写的被替换类的方法
 
-- 如果填写的被替换的方法以 `<init>` 开头，则功能类似 @AndroidAopReplaceNew ，不同的是这只会回调 new 出来的类，不会改变 new 的类名。方法必须只有一个参数就是定义的被替换类（必须等于@AndroidAopReplaceClass 的类），并且返回类型不可以为空（必须继承或等于@AndroidAopReplaceClass 的类），方法返回的对象将会替换new的对象（当然直接返回回调进来对象也可以）
+- 如果填写的被替换的方法以 `<init>` 开头，则功能类似 @AndroidAopReplaceNew ，不同的是这只会回调 new 出来的类，不会改变 new 的类名，而且可以指定构造方法。
+    - 方法必须只有一个参数就是定义的被替换类（必须等于@AndroidAopReplaceClass 的类）
+    - 并且返回类型不可以为空（必须继承或等于@AndroidAopReplaceClass 的类）
+    - 方法返回的对象将会替换new的对象（当然直接返回回调进来对象也可以）
 
 具体写法要求看下边的使用方法
 
