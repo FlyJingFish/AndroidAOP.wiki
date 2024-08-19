@@ -19,22 +19,4 @@
 
 - **_@AndroidAopReplaceClass 的优点在于“相当于”可以监测到某些系统方法（android.jar里的代码）的调用，前两者不具备这个特点，所以如果不是基于此种需求，建议使用 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)_**
 
-选择合适的方式可以写出优美的代码
-
-[@AndroidAopMatchClassMethod是匹配切面用法](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)
-
-[@AndroidAopPointCut是通过注解切面](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopPointCut)
-
-[@AndroidAopReplaceClass是替换方法调用](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
-
-[@AndroidAopModifyExtendsClass是修改继承类](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopModifyExtendsClass)
-
-[@AndroidAopCollectMethod是收集继承类](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopCollectMethod)
-
-[ProceedJoinPoint切点相关信息](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)
-
-[切点方法返回值](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%88%87%E7%82%B9%E6%96%B9%E6%B3%95%E8%BF%94%E5%9B%9E%E5%80%BC)
-
-[切面启示](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%88%87%E9%9D%A2%E5%90%AF%E7%A4%BA)
-
-[常见问题](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+选择合适的方式可以写出优美的代码，遇到问题请优先通过wiki文档解决，解决不了的再去首页加群交流
