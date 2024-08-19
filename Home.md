@@ -5,7 +5,7 @@
 
 选择合适的方式可以写出优美的代码，遇到问题请优先通过浏览wiki文档解决，解决不了的再去首页[加群](https://github.com/FlyJingFish/AndroidAOP?tab=readme-ov-file#%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F)交流
 
-## 本库提供的切面方式分别有五种方式
+## 本库提供的切面方式分别如下
 
 - **@AndroidAopPointCut** 是注解切面，设置的注解加到任意一个方法上即可，当所加方法被调用时即可进入切面处理类
 - **@AndroidAopMatchClassMethod** 是匹配切面，匹配到某个类的某些方法，当所在类的方法被调用时即可进入切面处理类
