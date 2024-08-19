@@ -3,7 +3,7 @@
 
 建议您先通过浏览[首页](https://github.com/FlyJingFish/AndroidAOP)来快速了解本库的使用方法，形成大致思路，然后再来阅读 wiki 文档。
 
-选择合适的方式可以写出优美的代码，遇到问题请优先通过浏览wiki文档解决，解决不了的再去首页加群交流
+选择合适的方式可以写出优美的代码，遇到问题请优先通过浏览wiki文档解决，解决不了的再去首页[加群](https://github.com/FlyJingFish/AndroidAOP?tab=readme-ov-file#%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F)交流
 
 ## 本库提供的切面方式分别有五种方式
 
