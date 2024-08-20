@@ -292,6 +292,7 @@ public class ReplaceToast {
 - 2、使用 `@AndroidAopMatchClassMethod` 来定义 `ReplaceToast` 代理类
     - type 需要是 MatchType.SELF
     - 使用 MatchClassMethodProxy 或 MatchClassMethodSuspendProxy 类作为切面处理类
+    - 实现 invokeProxy 或 invokeSuspendProxy 方法来处理逻辑
 
 ```kotlin
 @AndroidAopMatchClassMethod(
