@@ -314,5 +314,5 @@ class ReplaceToastProxy : MatchClassMethodProxy() {
 }
 ```
 
-这样你就可以对某些系统方法使用 `ProceedJoinPoint` 来控制方法的调用了，**关键在于要使用 `@ProxyMethod` 来标记方法**，这样 `ProceedJoinPoint` 返回的信息就是被替换类的信息了
+这样你就可以对某些系统方法使用 `ProceedJoinPoint` 来控制方法的调用了，**关键在于要使用 `@ProxyMethod` 来标记方法**，这样 `ProceedJoinPoint` 返回的信息就是被替换类的方法信息了
 
