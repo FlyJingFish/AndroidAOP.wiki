@@ -270,14 +270,14 @@ public class ReplaceToast {
     )
     @ProxyMethod(proxyClass = Toast.class,type = ProxyType.STATIC_METHOD)
     public static Toast makeText(Context context, CharSequence text, int duration) {
-        return Toast.makeText(context, "ReplaceToast-"+text, duration);
+        return Toast.makeText(context, text, duration);
     }
     @AndroidAopReplaceMethod(
             "void setGravity(int , int , int )"
     )
     @ProxyMethod(proxyClass = Toast.class,type = ProxyType.METHOD)
     public static void setGravity(Toast toast,int gravity, int xOffset, int yOffset) {
-        toast.setGravity(Gravity.CENTER, xOffset, yOffset);
+        toast.setGravity(gravity, xOffset, yOffset);
     }
     @AndroidAopReplaceMethod(
             "void show()"
