@@ -9,7 +9,7 @@
 
 
 > [!TIP]\
-> 综上所述这个功能可以说是[@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)的一种补充（android.jar里的代码无法织入AOP代码），之所以不使用[ProceedJoinPoint](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)也是因为这种方法可能受到Android不同版本的限制，既不可以使用反射来调用原方法，也不可以织入AOP代码，所以就不可以去用[ProceedJoinPoint](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)封装了
+> 综上所述这个功能可以说是[@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)的一种补充（android.jar里的代码无法织入AOP代码），之所以不使用[ProceedJoinPoint](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)也是因为这种方法可能受到Android不同版本的限制，既不可以使用反射来调用原方法，也不可以织入AOP代码，所以就不可以去用[ProceedJoinPoint](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)封装了，如果真的想用，建议使用 [MatchClassMethodProxy](MatchClassMethodProxy)
 
 > [!TIP]\
 > 另外能不用此功能做到手动替换的就尽量不用，因为这个切面方式是替换方法的调用（就是 Method Call），就是说写了多少个地方，就得替换多少地方；请注意区分此功能和 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod) 的区别
@@ -252,3 +252,66 @@ object ReplaceTestMatch {
 - 第3种与前两者不同的是它 **不会替换 new 的类名**，但是会回调到方法内，在此返回的对象将会换掉刚刚 new 出来的对象。并且定义的参数有且只有一个必须是 @AndroidAopReplaceClass 定义的类型，返回类型不可为空
 
 - @AndroidAopReplaceNew 定义的函数有且只有一个参数，参数类型可以是除了基础类型以外的任何类型
+
+### @AndroidAopMatchClassMethod 的代理用法
+
+- 1、首先你必须还是要使用 `@AndroidAopReplaceClass` 去替换方法的调用，并使用 `@ProxyMethod` 去给替换方法加入注解
+    - 方法实现内需要调用被替换方法
+    - 方法的定义除了上文提到的要求之外，其他要和原方法保持一致，例如原方法的名称、注解、参数的名称、参数上的注解等等，如果你不使用这些信息就无关紧要的，倘若你要使用就务必这样做
+
+```java
+package com.flyjingfish.test_lib.replace;
+@AndroidAopReplaceClass(
+        "android.widget.Toast"
+)
+public class ReplaceToast {
+    @AndroidAopReplaceMethod(
+            "android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)"
+    )
+    @ProxyMethod(proxyClass = Toast.class,type = ProxyType.STATIC_METHOD)
+    public static Toast makeText(Context context, CharSequence text, int duration) {
+        return Toast.makeText(context, "ReplaceToast-"+text, duration);
+    }
+    @AndroidAopReplaceMethod(
+            "void setGravity(int , int , int )"
+    )
+    @ProxyMethod(proxyClass = Toast.class,type = ProxyType.METHOD)
+    public static void setGravity(Toast toast,int gravity, int xOffset, int yOffset) {
+        toast.setGravity(Gravity.CENTER, xOffset, yOffset);
+    }
+    @AndroidAopReplaceMethod(
+            "void show()"
+    )
+    @ProxyMethod(proxyClass = Toast.class,type = ProxyType.METHOD)
+    public static void show(Toast toast) {
+        toast.show();
+    }
+}
+```
+
+- 2、使用 `@AndroidAopMatchClassMethod` 来定义 `ReplaceToast` 代理类
+    - type 需要是 MatchType.SELF
+    - 使用 MatchClassMethodProxy 或 MatchClassMethodSuspendProxy 类作为切面处理类
+
+```kotlin
+@AndroidAopMatchClassMethod(
+    targetClassName = "com.flyjingfish.test_lib.replace.ReplaceToast",
+    type = MatchType.SELF,
+    methodName = ["*"]
+)
+class ReplaceToastProxy : MatchClassMethodProxy() {
+    override fun invokeProxy(joinPoint: ProceedJoinPoint, methodName: String): Any? {
+        Log.e("ReplaceToastProxy","methodName=$methodName," +
+                "parameterNames=${joinPoint.targetMethod.parameterNames.toList()}," +
+                "parameterTypes=${joinPoint.targetMethod.parameterTypes.toList()}," +
+                "returnType=${joinPoint.targetMethod.returnType}," +
+                "args=${joinPoint.args?.toList()},target=${joinPoint.target},targetClass=${joinPoint.targetClass},"
+        )
+
+        return joinPoint.proceed()
+    }
+}
+```
+
+这样你就可以对某些系统方法使用 ProceedJoinPoint 来控制方法的调用了
+
