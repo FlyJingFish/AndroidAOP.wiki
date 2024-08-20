@@ -150,7 +150,7 @@
 
 ## 三、使用案例
 
-### Java写法
+### 1、Java写法
 
 ```java
 @AndroidAopReplaceClass(
@@ -183,7 +183,7 @@ public class ReplaceToast {
 
 该例意思就是凡是代码中写```Toast.makeText```和```Toast.show```的地方都被替换成```ReplaceToast.makeText```和```ReplaceToast.show```
 
-### Kotlin写法
+### 2、Kotlin写法
 ```kotlin
 @AndroidAopReplaceClass("android.util.Log")
 object ReplaceLog {
@@ -212,7 +212,7 @@ object ReplaceGetData {
 }
 ```
 
-### 构造方法
+### 3、构造方法
 
 ```kotlin
 @AndroidAopReplaceClass(value = "com.flyjingfish.test_lib.TestMatch",type = MatchType.EXTENDS)
@@ -253,7 +253,7 @@ object ReplaceTestMatch {
 
 - @AndroidAopReplaceNew 定义的函数有且只有一个参数，参数类型可以是除了基础类型以外的任何类型
 
-### @AndroidAopMatchClassMethod 的代理用法
+### 4、@AndroidAopMatchClassMethod 的代理用法
 
 - 1、首先你必须还是要使用 `@AndroidAopReplaceClass` 去替换方法的调用，并使用 `@ProxyMethod` 去给替换方法加入注解
     - 方法实现内需要调用被替换方法
