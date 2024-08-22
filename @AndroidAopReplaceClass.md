@@ -145,6 +145,9 @@
 其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
 
 > [!TIP]\
+> 点击右侧 AOP 代码生成插件可以自动生成代码
+
+> [!TIP]\
 > 1、Kotlin 中的 `vararg str : String` 相当于 Java 中的 `String...`，这种匹配时无论哪种代码都按 `String[]` 来表示（此处以 String 为例，其他类型也一样）<br>
 > 2、对于有泛型的类型不要写泛型，例如 `java.lang.List<String> methodName(java.lang.List<String>)` 应该直接写为 `java.lang.List methodName(java.lang.List)`
 
