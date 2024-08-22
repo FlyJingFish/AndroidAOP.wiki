@@ -12,4 +12,6 @@
 
 ### 3、使用
 
-在你想要切入的代码上右击鼠标 -> 右侧点击AOPCode查看生成的代码
+在你想要切入的代码上右击鼠标 -> 右侧点击AOPCode查看生成的代码，如图：
+
+![image](https://github.com/user-attachments/assets/c9d7c5e8-166c-46bb-bf13-8cc5a828e19a)
