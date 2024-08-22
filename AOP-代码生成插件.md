@@ -1,1 +1,15 @@
-十三水
+### 0、说明
+
+目前提供了 @AndroidAopReplaceClass 和 @AndroidAopMatchClassMethod 对于想要切入的类生成帮助代码
+
+### 1、下载插件
+
+[点此下载插件](https://github.com/FlyJingFish/AndroidAOP/blob/master/screenshot/AndroidAOPPlugin.jar?raw=true)
+
+### 2、安装 
+
+自行搜索如何安装本地插件，安装后 AS 右侧会显示出名为 AOPCode 的插件
+
+### 3、使用
+
+在你想要切入的代码上右击鼠标 -> 右侧点击AOPCode查看生成的代码
