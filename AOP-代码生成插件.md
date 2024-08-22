@@ -1,6 +1,6 @@
 ### 0、说明
 
-目前提供了 @AndroidAopReplaceClass 和 @AndroidAopMatchClassMethod 对于想要切入的类生成帮助代码
+目前提供了 @AndroidAopReplaceClass 和 @AndroidAopMatchClassMethod 对于想要切入的类生成帮助代码，欢迎使用
 
 ### 1、下载插件
 
