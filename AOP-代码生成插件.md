@@ -6,7 +6,11 @@
 
 ### 1、下载插件
 
-[点此下载插件](https://github.com/FlyJingFish/AndroidAOP/blob/master/screenshot/AndroidAOPPlugin.jar?raw=true)
+- 插件市场搜索 AndroidAOP Code Viewer 安装即可
+    - 插件市场不一定是最新版
+
+- [点此下载插件](https://github.com/FlyJingFish/AndroidAOP/blob/master/screenshot/AndroidAOPPlugin.jar?raw=true)
+    - 此处下载链接保持最新版本
 
 ### 2、安装 
 
