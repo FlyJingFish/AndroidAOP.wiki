@@ -2,6 +2,8 @@
 
 目前提供了 @AndroidAopReplaceClass 和 @AndroidAopMatchClassMethod 对于想要切入的类生成帮助代码，欢迎使用
 
+虽然有这样的插件，但也需要你了解本库的使用方法，来甄别挑选生成的代码，不要无脑复制～
+
 ### 1、下载插件
 
 [点此下载插件](https://github.com/FlyJingFish/AndroidAOP/blob/master/screenshot/AndroidAOPPlugin.jar?raw=true)
