@@ -1,14 +1,14 @@
 [Home](https://github.com/FlyJingFish/AndroidAOP/wiki)
 
-[@AndroidAopCollectMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopCollectMethod)
+[@AndroidAopPointCut](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopPointCut)
 
 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)
 
+[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
+
 [@AndroidAopModifyExtendsClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopModifyExtendsClass)
 
-[@AndroidAopPointCut](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopPointCut)
-
-[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
+[@AndroidAopCollectMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopCollectMethod)
 
 [AOP 代码生成插件](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6)
 
