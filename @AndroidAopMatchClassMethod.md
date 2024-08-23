@@ -14,7 +14,7 @@
 )
 ```
 
-targetClassName 不使用`$`字符，而是用`.`已做适配
+targetClassName 不使用`$`字符，而是用`.`
 
 
 type 有四种类型（不设置默认 ```EXTENDS```）：
