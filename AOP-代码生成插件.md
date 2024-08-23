@@ -6,7 +6,7 @@
 
 ### 1、下载插件
 
-- [插件市场](https://plugins.jetbrains.com/plugin/25179-androidaop-code-viewer)搜索 AndroidAOP Code Viewer 安装即可
+- [插件市场](https://plugins.jetbrains.com/plugin/25179-androidaop-code-viewer)搜索 **AndroidAOP Code Viewer** 安装即可
     - 插件市场不一定是最新版
 
 - [点此下载插件](https://github.com/FlyJingFish/AndroidAOP/blob/master/screenshot/AndroidAOPPlugin.jar?raw=true)
