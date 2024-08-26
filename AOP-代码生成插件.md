@@ -22,4 +22,4 @@
 
 在你想要切入的代码上右击鼠标 -> 点击 AndroidAOP Code -> 右侧点击AOPCode查看生成的代码，如图：
 
-![image](https://github.com/user-attachments/assets/f18dd6e7-cddb-4c19-a3b2-5c62efbab9ff)
+![image](https://github.com/user-attachments/assets/f64badab-fef9-4aab-9da0-c07ffbcb3ae7)
