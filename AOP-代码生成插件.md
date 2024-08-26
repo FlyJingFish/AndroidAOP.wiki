@@ -1,6 +1,10 @@
 ### 1、说明
 
-目前提供了 @AndroidAopReplaceClass 和 @AndroidAopMatchClassMethod 对于想要切入的类生成帮助代码，欢迎使用
+对于想要切入的类生成帮助代码，插件提供以下功能：
+- @AndroidAopReplaceClass 
+- @AndroidAopMatchClassMethod 
+- @AndroidAopModifyExtendsClass
+- @AndroidAopCollectMethod
 
 虽然有这样的插件，但也需要你了解本库的使用方法，来甄别挑选生成的代码，不要无脑复制～
 
