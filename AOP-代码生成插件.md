@@ -1,6 +1,6 @@
 ### 1、说明
 
-对于想要切入的类生成帮助代码，插件提供以下功能：
+插件为目标类生成AOP辅助代码，提供了以下功能：
 - @AndroidAopReplaceClass 
 - @AndroidAopMatchClassMethod 
 - @AndroidAopModifyExtendsClass
