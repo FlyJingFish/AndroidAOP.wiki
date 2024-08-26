@@ -1,6 +1,6 @@
 ### 1、说明
 
-插件为目标类生成AOP辅助代码，提供了以下功能：
+插件为目标类生成AOP辅助代码，包含以下功能：
 - @AndroidAopReplaceClass 
 - @AndroidAopMatchClassMethod 
 - @AndroidAopModifyExtendsClass
