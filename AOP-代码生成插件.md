@@ -18,9 +18,9 @@
 
 - 安装后 IDE 右侧会显示出名为 AOPCode 的插件
 
-### 3、使用 [反馈问题](https://github.com/FlyJingFish/AndroidAOPPlugin/issues/new)
+### 3、使用 
 
-在你想要切入的代码上右击鼠标 -> 点击 AndroidAOP Code -> 右侧点击AOPCode查看生成的代码，如图：
+在你想要切入的代码上右击鼠标 -> 点击 AndroidAOP Code -> 右侧点击AOPCode查看生成的代码（[反馈问题](https://github.com/FlyJingFish/AndroidAOPPlugin/issues/new)），如图：
 
 ![about](https://github.com/user-attachments/assets/e168ac99-2951-4f95-8474-e1ea895b6306)
 
