@@ -14,7 +14,7 @@
     - 👆插件市场需要审核不一定是最新版本
 
 - [点此下载插件](https://github.com/FlyJingFish/AndroidAOPPlugin/blob/master/out/artifacts/AndroidAOPPlugin_jar/AndroidAOPPlugin.jar?raw=true)，然后自行搜索如何安装本地插件
-    - 👆此处下载链接保持最新版本 [![](https://jitpack.io/v/FlyJingFish/AndroidAOPPlugin.svg)](https://github.com/FlyJingFish/AndroidAOP)
+    - 👆此处下载链接保持最新版本 [![](https://jitpack.io/v/FlyJingFish/AndroidAOPPlugin.svg)](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6)
 
 - 安装后 IDE 右侧会显示出名为 AOPCode 的插件
 
