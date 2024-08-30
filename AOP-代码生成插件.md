@@ -23,3 +23,7 @@
 在你想要切入的代码上右击鼠标 -> 点击 AndroidAOP Code -> 右侧点击AOPCode查看生成的代码，如图：
 
 ![about](https://github.com/user-attachments/assets/e168ac99-2951-4f95-8474-e1ea895b6306)
+
+### 4、特别说明
+
+在生成的代码中 `@AndroidAopReplaceClass`、`@AndroidAopReplaceMethod` 和 `@AndroidAopMatchClassMethod` 中的类名和函数签名都是绝对正确的（如有问题欢迎指正）。只是生成的 `@AndroidAopReplaceMethod` 的 kotlin 函数有可能有所偏差
