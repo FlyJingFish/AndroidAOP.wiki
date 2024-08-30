@@ -85,6 +85,9 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 
 - 与targetClassName不同的是方法参数和返回值类型如果存在`$`不能用`.`代替
 
+> [!TIP]\
+> [AOP 代码生成插件](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6)，可辅助你写出正确代码
+
 下边给出类型表示不同的 Kotlin 对 Java 对照表，如果是 Kotlin 代码请对号入座
 
 （有发现不全的可以跟我反馈）
@@ -114,8 +117,7 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 
 其他不在上表中的数据类型，都属于引用类型，写法就是 **包名.类名**
 
-> [!TIP]\
-> [AOP 代码生成插件](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6)，可辅助你写出正确代码
+
 
 
 > [!TIP]\
