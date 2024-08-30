@@ -18,7 +18,7 @@
 
 - 安装后 IDE 右侧会显示出名为 AOPCode 的插件
 
-### 3、使用
+### 3、使用 [反馈问题](https://github.com/FlyJingFish/AndroidAOPPlugin/issues/new)
 
 在你想要切入的代码上右击鼠标 -> 点击 AndroidAOP Code -> 右侧点击AOPCode查看生成的代码，如图：
 
@@ -26,6 +26,6 @@
 
 ### 4、特别说明
 
-- 生成的 `@AndroidAopReplaceClass`、`@AndroidAopReplaceMethod` 和 `@AndroidAopMatchClassMethod` 代码中的类名和函数签名都是绝对正确的（如有问题欢迎指正）。
+- 生成的 `@AndroidAopReplaceClass`、`@AndroidAopReplaceMethod` 和 `@AndroidAopMatchClassMethod` 代码中的类名和函数签名都是绝对正确的（[如有问题欢迎指正](https://github.com/FlyJingFish/AndroidAOPPlugin/issues/new)）。
 - 生成的 `@AndroidAopReplaceMethod` Java 方法不包括 Kotlin 源代码的 suspend 函数
 - 生成的 `@AndroidAopReplaceMethod` Kotlin 函数有可能有所偏差，需要你亲自比对一下。如: `可空 ?`
