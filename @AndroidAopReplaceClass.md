@@ -11,10 +11,6 @@
 > [!TIP]\
 > 综上所述这个功能可以说是[@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod)的一种补充（android.jar里的代码无法织入AOP代码），之所以不使用[ProceedJoinPoint](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)也是因为这种方法可能受到Android不同版本的限制，既不可以使用反射来调用原方法，也不可以织入AOP代码，所以就不可以去用[ProceedJoinPoint](https://github.com/FlyJingFish/AndroidAOP/wiki/ProceedJoinPoint)封装了，如果真的想用，建议使用 [MatchClassMethodProxy](#4androidaopmatchclassmethod-%E7%9A%84%E4%BB%A3%E7%90%86%E7%94%A8%E6%B3%95)
 
-> [!TIP]\
-> 另外能不用此功能做到手动替换的就尽量不用，因为这个切面方式是替换方法的调用（就是 Method Call），就是说写了多少个地方，就得替换多少地方；请注意区分此功能和 [@AndroidAopMatchClassMethod](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopMatchClassMethod) 的区别
-
-
 
 ## 一、说明
 
