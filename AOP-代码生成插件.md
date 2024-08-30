@@ -26,4 +26,6 @@
 
 ### 4、特别说明
 
-在生成的代码中 `@AndroidAopReplaceClass`、`@AndroidAopReplaceMethod` 和 `@AndroidAopMatchClassMethod` 中的类名和函数签名都是绝对正确的（如有问题欢迎指正）。只是生成的 `@AndroidAopReplaceMethod` 的 kotlin 函数有可能有所偏差
+- 在生成的代码中 `@AndroidAopReplaceClass`、`@AndroidAopReplaceMethod` 和 `@AndroidAopMatchClassMethod` 中的类名和函数签名都是绝对正确的（如有问题欢迎指正）。
+- 生成的 `@AndroidAopReplaceMethod` Java 方法不包括 kotlin 源代码的 suspend 函数
+- 生成的 `@AndroidAopReplaceMethod` Kotlin 函数有可能有所偏差，需要你亲自比对一下
