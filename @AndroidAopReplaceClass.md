@@ -322,5 +322,5 @@ class ReplaceToastProxy : MatchClassMethodProxy() {
 
 这样你就可以对某些系统方法使用 `ProceedJoinPoint` 来控制方法的调用了，**关键在于要使用 `@ProxyMethod` 来标记方法**，这样 `ProceedJoinPoint` 返回的信息就是被替换类的方法信息了
 > [!TIP]\
-> [AOP 代码生成插件](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6)，可辅助你一键生成上述代码
+> [AOP 代码生成插件](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6)，可辅助你一键生成代理用法代码
 
