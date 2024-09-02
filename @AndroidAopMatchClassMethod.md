@@ -1,7 +1,11 @@
 ## 简述
 
 
-此切面是做匹配某类及其对应方法的切面的，这个切面方式关注的是方法的执行（Method Execution） 注意区分和[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)的区别
+此切面是做匹配某类及其对应方法的切面的，这个切面方式关注的是方法的执行（Method Execution） 注意区分和[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)的区别。
+
+另外不是所有类都可以Hook进去，```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。
+
+例如：如果这个类（如：Toast）在 **android.jar** 里边是不行的
 
 
 ```kotlin
@@ -26,7 +30,6 @@ type 有四种类型（不设置默认 ```EXTENDS```）：
 
 另外注意 ```EXTENDS``` 这种匹配类型范围比较大，所有继承的中间类也可能会加入切面代码
 
-⚠️⚠️⚠️ 不是所有类都可以Hook进去，```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。例如：如果这个类（如：Toast）在 **android.jar** 里边是不行的
 
 #### **excludeClasses** 
 - 如果 targetClassName 是类名，就是排除掉继承关系中的一些类，可以设置多个，且 type 不是 SELF 才有效
