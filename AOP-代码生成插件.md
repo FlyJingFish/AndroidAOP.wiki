@@ -11,11 +11,11 @@
 ### 2、安装插件
 
 - [插件市场](https://plugins.jetbrains.com/plugin/25179-androidaop-code-viewer)，在 Android Studio 中搜索插件 **AndroidAOP Code Viewer** 安装即可
-    - 👆插件市场需要审核不一定是最新版本 ![最新版本](https://img.shields.io/jetbrains/plugin/v/25179?label=插件市场最新版本&color=blue&style=flat)
+    - 👆插件市场需要审核不一定是最新版本 ![](https://img.shields.io/jetbrains/plugin/v/25179?label=插件市场最新版本&color=blue&style=flat)
 
 
 - [点此下载插件](https://github.com/FlyJingFish/AndroidAOPPlugin/blob/master/out/artifacts/AndroidAOPPlugin_jar/AndroidAOPPlugin.jar?raw=true)，然后自行搜索如何安装本地插件
-    - 👆此处下载链接保持最新版本 ![idea 插件版本](https://img.shields.io/github/v/tag/FlyJingFish/AndroidAOPPlugin?label=尝鲜版本&color=red&style=flat)
+    - 👆此处下载链接保持最新版本 ![](https://img.shields.io/github/v/tag/FlyJingFish/AndroidAOPPlugin?label=尝鲜版本&color=red&style=flat)
 
 - 安装后 IDE 右侧会显示出名为 AOPCode 的插件
 
