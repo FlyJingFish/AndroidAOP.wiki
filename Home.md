@@ -14,7 +14,7 @@
 - **@AndroidAopModifyExtendsClass** 是修改继承类，会将目标类的继承类换成所注解的类
 - **@AndroidAopCollectMethod** 是收集继承类
 
-后四种都可以利用 “AOP 代码生成插件” 辅助你使用本库
+后四种都可以利用 [“AOP 代码生成插件”](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E6%8F%92%E4%BB%B6) 辅助你使用本库
 
 ### 其区别如下：
 - **@AndroidAopMatchClassMethod 和 @AndroidAopPointCut 关注的是方法的执行（Method execution）**
