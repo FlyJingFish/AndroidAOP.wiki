@@ -1,6 +1,9 @@
 ### 1、说明
 
+这个插件是 Android Studio 的插件，相当于你使用本库时的一个小帮手，只是帮你生成一些 AOP 的代码，除此之外对你的代码没有任何作用
+
 插件为目标类生成AOP辅助代码，包含以下功能：
+
 - @AndroidAopReplaceClass 
 - @AndroidAopMatchClassMethod 
 - @AndroidAopModifyExtendsClass
