@@ -209,4 +209,4 @@ object ReplaceLog {
 }
 ```
 > [!TIP]\
-> 不同于 AspectJ 的是，AndroidAOP 不会保留执行原来方法的方式，但你可以自己调原来的方法，并且不会造成无限递归调用的情况（间接调用原来方法会造成无限递归[这里有解决方法]()），[详细使用方法点此前往](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
+> 不同于 AspectJ 的是，AndroidAOP 不会保留执行原来方法的方式，但你可以自己调原来的方法，并且不会造成无限递归调用的情况（间接调用原来方法会造成无限递归[这里有解决方法](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#12%E5%9C%A8-androidaopreplacemethod-%E6%B3%A8%E8%A7%A3%E7%9A%84%E6%96%B9%E6%B3%95%E4%B8%AD%E8%B0%83%E7%94%A8%E5%8E%9F%E6%96%B9%E6%B3%95%E4%BC%9A%E4%B8%8D%E4%BC%9A%E9%80%A0%E6%88%90%E9%80%92%E5%BD%92%E7%9A%84%E6%83%85%E5%86%B5)），[详细使用方法点此前往](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)
