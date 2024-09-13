@@ -32,8 +32,8 @@
   - 如果 targetClassName 是包名，就是排除掉匹配到的一些类，可以设置多个，且 type 是 SELF 才有效
 
 > [!TIP]\
-> 1、另外不是所有类都可以Hook进去，```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。
-> 例如：如果这个类（如：Toast）在 **android.jar** 里边是不行的。如有这种需求应该使用[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)<br> 2、这个切面要想有作用需要有匹配的那个方法，如果子类没有重写匹配方法，子类不会被匹配到
+> 另外不是所有类都可以Hook进去<br> <li>```type``` 类型为 ```SELF``` 时，```targetClassName``` 所设置的类必须是安装包里的代码。
+> 例如：如果这个类（如：Toast）在 **android.jar** 里边是不行的。如有这种需求应该使用[@AndroidAopReplaceClass](https://github.com/FlyJingFish/AndroidAOP/wiki/@AndroidAopReplaceClass)</li><br> 2、<li>```type``` 类型不是 ```SELF``` 时，这个切面要想有作用需要有匹配的那个方法，如果子类没有重写匹配的方法，子类不会被匹配到</li>
 
 
 ## 创建切面处理类
