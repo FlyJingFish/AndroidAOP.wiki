@@ -15,7 +15,7 @@
 )
 ```
 
-- targetClassName 不使用`$`字符，而是用`.`
+- targetClassName 是内部类时不使用`$`字符，而是用`.`
 
 
 - type 有四种类型（不设置默认 ```EXTENDS```）：
@@ -84,7 +84,7 @@ methodName 方法名写上返回类型、参数类型，这样就可以精准到
 - 如果函数是 ```suspend``` 修饰的，那 返回值类型 无论是什么类型都写 ```suspend``` ，参数类型 还是按上述几点来写
 - 对于存在泛型信息的（例如集合List）必须抹除泛型信息
 
-- 与targetClassName不同的是方法参数和返回值类型如果存在`$`不能用`.`代替
+- 与targetClassName不同的是方法参数和返回值类型如果是内部类则需要用`$`而不能用`.`代替
 
 > [!TIP]\
 > [AOP 代码生成助手](https://github.com/FlyJingFish/AndroidAOP/wiki/AOP-%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%E5%8A%A9%E6%89%8B)，可辅助你一键生成代码
