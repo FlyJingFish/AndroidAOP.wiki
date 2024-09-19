@@ -18,7 +18,7 @@
 
 
 - [点此下载插件](https://github.com/FlyJingFish/AndroidAOPPlugin/blob/master/out/artifacts/AndroidAOPPlugin_jar/AndroidAOPPlugin.jar?raw=true)，然后自行搜索如何安装本地插件
-    - 👆此处下载链接保持最新版本 ![](https://img.shields.io/github/v/tag/FlyJingFish/AndroidAOPPlugin?label=%E5%B0%9D%E9%B2%9C%E7%89%88%E6%9C%AC&color=red&style=flat)
+    - 👆此处下载链接保持最新功能 ![](https://img.shields.io/github/v/tag/FlyJingFish/AndroidAOPPlugin?label=%E5%B0%9D%E9%B2%9C%E7%89%88%E6%9C%AC&color=red&style=flat)
 
 - 安装后 IDE 右侧会显示出名为 AOPCode 的插件
 
