@@ -32,7 +32,11 @@
   - 如果 targetClassName 是包名，就是排除掉匹配到的一些类，可以设置多个，且 type 是 SELF 才有效
 
 - overrideMethod 默认false
-  - 设置为true，如果子类中没有匹配的方法则重写父类的方法，targetClassName 不可以包含 * ，methodName 不可以定义 [ "*" ]，并且方法不能是private 、final修饰的才可以，重写所在类不可以是接口
+  - 设置为true，如果子类（非接口，可以是抽象类）中没有匹配的方法则重写父类的方法
+    - targetClassName 不可以包含 * ，
+    - methodName 不可以定义 [ "*" ]，
+    - 重写的方法不能是private 、final修饰的才可以，
+    
   - 设置为false，如果子类没有匹配的方法则不作处理
 
 > [!TIP]\
