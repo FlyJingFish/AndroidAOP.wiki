@@ -213,10 +213,10 @@ object ReplaceLog {
 
 ## 4、其他切面方式
 
-@Before：在方法执行前执行代码。
-@After：在方法执行后执行代码，无论是否抛出异常。
-@AfterReturning：在方法执行后执行代码，仅在方法成功返回时执行。
-@AfterThrowing：在方法抛出异常时执行代码。
+- @Before：在方法执行前执行代码。
+- @After：在方法执行后执行代码，无论是否抛出异常。
+- @AfterReturning：在方法执行后执行代码，仅在方法成功返回时执行。
+- @AfterThrowing：在方法抛出异常时执行代码。
 
 上述几种均可通过现有的几种注解切面间接实现[点此前往查看](https://github.com/FlyJingFish/AndroidAOP/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#5%E6%83%B3%E8%A6%81%E5%9C%A8%E6%96%B9%E6%B3%95%E5%89%8D%E5%90%8E%E6%8F%92%E5%85%A5%E4%BB%A3%E7%A0%81)
 
