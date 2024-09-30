@@ -1,3 +1,4 @@
+## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopCollectMethod/)
 ### 1、说明
 
 > 这个“助手”是 Android Studio 的插件，相当于你使用本库时的一个小帮手，只是帮你生成一些 AOP 的代码，除此之外对你的代码没有任何作用
