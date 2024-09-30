@@ -1,3 +1,5 @@
+## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopCollectMethod/)
+
 ## 简述
 
 @AndroidAopPointCut 是在方法上通过注解的形式做切面的，这个切面方式关注的是方法的执行（Method Execution），本库内置的注解都是通过这个做的
