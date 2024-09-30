@@ -1,4 +1,4 @@
-## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopCollectMethod/)
+## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopPointCut/)
 
 ## 简述
 
