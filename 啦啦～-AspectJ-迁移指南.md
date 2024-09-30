@@ -1,4 +1,4 @@
-## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopCollectMethod/)
+## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AspectJ_Migration_Guide/)
 
 从 AspectJ 迁移过来也是十分简单的
 
