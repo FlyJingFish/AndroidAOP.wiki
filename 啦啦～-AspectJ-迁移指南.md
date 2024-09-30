@@ -1,3 +1,5 @@
+## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopCollectMethod/)
+
 从 AspectJ 迁移过来也是十分简单的
 
 ## 1、注解形式的切面
