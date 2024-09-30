@@ -1,4 +1,4 @@
-## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopCollectMethod/)
+## [👆English👆](https://flyjingfish.github.io/AndroidAOP/AndroidAopReplaceClass/)
 
 ## 简述（这个功能属于高阶功能，使用时需要特别注意否则会无效）
 
