@@ -1,7 +1,7 @@
 ## [👆English👆](https://flyjingfish.github.io/AndroidAOP/)
 
 <div align="center">
-    <img src="https://github.com/FlyJingFish/AndroidAOP/blob/master/docs/assets/webp/0000.webp" width="200" height="200"/>
+    <img src="https://flyjingfish.github.io/AndroidAOP/assets/webp/anim_css_image.svg" width="200" height="200"/>
 </div>
 
 
